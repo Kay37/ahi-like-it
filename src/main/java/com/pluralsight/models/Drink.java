@@ -1,6 +1,6 @@
 package com.pluralsight.models;
 
-public class Drink extends Additionals {
+public class Drink extends MenuItem {
 
 
 
