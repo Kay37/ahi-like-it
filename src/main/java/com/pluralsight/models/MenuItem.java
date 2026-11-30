@@ -1,4 +1,9 @@
 package com.pluralsight.models;
 
-public abstract class MenuItem {
+import java.math.BigDecimal;
+
+public abstract class MenuItem implements Priceable {
+
+    private String name;
+
 }
