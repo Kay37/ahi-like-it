@@ -96,14 +96,36 @@ public class InputToolbox {
 
     }
 
+    //! ----------------------------------------------------------------------------------------------------------------
+
+    //! PROMPT FOR A CHOICE BETWEEN MULTIPLE OPTIONS
+    //! ----------------------------------------------------------------------------------------------------------------
+    //! This helper method will ask the user to choose between multiple options. It hands back an index of a String
+    //! Array that correlates to their answer. i.e. if Option 1 is at index 0, and the user wants option 1, it will hand
+    //! back that index, which in turn is a String because that index holds a String.
+
+    //? Returns a String, because the user's options are stored as Strings within a String[] Array.
     public static String promptOptions(String question, String[] options) {
+        //? Printing the question that was created when calling this method.
         System.out.println(question);
+        //? For loop - start at 0, while i is less than the String Array's amount of options, keep looping
         for (int i = 0; i < options.length; i++) {
+            //? Print out current loop iteration + 1 - we want the user to choose an option that actually
+            //? matches an index within the Array.
+            //? After option number, print the actual option from the Array holding those options.
             System.out.println(i + 1 + ") " + options[i]);
         }
+        //? Call to our promptInt() method, with the max value accepted being options.length because we only want
+        //? them to be able to choose from numbers within our actual range for the options. If we just put 100 for max
+        //? the user could put 95 even though there may not be 95 options.
         int choice = promptInt("Which option would you like to choose? \n", 1, options.length);
+        //? Handing back the option stored at the index within the Array that matches the user's choice. we
+        //? subtract one from their choice because of our earlier i + 1. We had to do +1 and -1 because
+        //? arrays start at 0, not 1. So if the user chooses 1, that would actually be the 2nd option.
         return options[choice - 1];
     }
+
+    //! ----------------------------------------------------------------------------------------------------------------
 
     //! ----------------------------------------------------------------------------------------------------------------
 
