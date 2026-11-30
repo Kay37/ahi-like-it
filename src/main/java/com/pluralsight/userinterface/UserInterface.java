@@ -18,6 +18,8 @@ public class UserInterface {
         this.order = order;
     }
 
+    String goodbyeMessage = "\nThanks for eating at Ahi Like It! Goodbye.";
+
     // Method to call to UserInterface methods and display them in the
     // fashion and order that is desired. Creates new FileWriter upon init
     // as well.
@@ -36,15 +38,15 @@ public class UserInterface {
         boolean homeScreenRunning = true;
 
         while (homeScreenRunning) {
-                System.out.print("Please choose one of the following options: \n");
+            System.out.print("Please choose one of the following options: \n");
             System.out.println("\n 1) New Order \n 0) Exit");
-            int homeScreenChoice = InputToolbox.promptInt("Choice: ", 0, 1);
+            int homeScreenChoice = InputToolbox.promptInt("\nChoice: ", 0, 1);
             switch (homeScreenChoice) {
                 case 1:
                     processNewOrderRequest();
                     break;
                 case 0:
-                    System.out.println("Thanks for eating at Ahi Like It! Goodbye.");
+                    System.out.print(goodbyeMessage);
                     homeScreenRunning = false;
                     break;
             }
@@ -54,33 +56,82 @@ public class UserInterface {
 
     public void orderScreen() {
 
-        //   🧺 Order Screen
-        //
-        //    1) Add Sandwich
-        //    2) Add Drink
-        //    3) Add Chips
-        //    4) Checkout
-        //    0) Cancel Order
+        boolean orderScreenRunning = true;
 
+        while (orderScreenRunning) {
+            System.out.print("Please choose one of the following options: \n");
+
+            System.out.println("\n 1) Add Poke Bowl \n 2) Add Drink \n 3) Add Spam Musubi \n 4) Checkout \n 0) Cancel Order");
+            int orderScreenChoice = InputToolbox.promptInt("Choice: ", 0, 4);
+            switch (orderScreenChoice) {
+                case 1:
+                    processAddPokeBowlRequest();
+                    break;
+                case 2:
+                    processAddDrinkRequest();
+                    break;
+                case 3:
+                    processAddSpamMusubiRequest();
+                    break;
+                case 4:
+                    processCheckoutRequest();
+                    break;
+                case 0:
+                    System.out.println("Cancelling order and returning to home screen.");
+                    order = null;
+                    orderScreenRunning = false;
+                    break;
+            }
+        }
     }
 
-    public void makeABowl() {
+    public void processAddPokeBowlRequest() {
 
-        //🥖 Add Sandwich Flow
+        System.out.println("Great choice! A couple of questions about your Poke Bowl: ");
+
+        boolean baseMenuRunning = true;
+
+        while (baseMenuRunning) {
+
+            System.out.println("""
+                    Poke Bowl base:
+                    1) White rice
+                    2) Brown rice
+                    3) Greens
+                    4) Half & Half
+                    5) Changed your mind? Cancel order
+                    """);
+            int base = InputToolbox.promptInt("Choice: ", 1, 4);
+            switch (base) {
+                case 1:
+                    break;
+                case 2:
+                    break;
+                case 3:
+                    break;
+                case 4:
+                    break;
+                case 5:
+                    baseMenuRunning = false;
+                    break;
+            }
+
+        }
+
+        //🥖 Add PokeBowl Flow
         //
         //    Prompt for:
-        //    Bread type
+        //    Base type (White Rice, Brown Rice, Greens, Half & Half)
         //    Size
         //    Toppings (user should be able to add extras of each)
-        //    Meats
-        //            Cheeses
-        //    Regular toppings
-        //    Sauces
-        //    Toasted or not
+        //    Proteins
+        //    Regular toppings & Sauces
+        //    Premium toppings
+        //    Make It Lava or not
 
     }
 
-    public void addADrink() {
+    public void processAddDrinkRequest() {
 
         //    🥤 Add Drink
         //
@@ -89,16 +140,16 @@ public class UserInterface {
 
     }
 
-    public void addASide() {
+    public void processAddSpamMusubiRequest() {
 
-        //    🍟 Add Chips
+        //    🍟 Add Spam Musubi
         //
-        //    Select chip type
+        //    How many?
         //
 
     }
 
-    public void checkout() {
+    public void processCheckoutRequest() {
 
         //    ✅ Checkout
         //
