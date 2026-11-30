@@ -26,39 +26,33 @@ public class UserInterface {
         homeScreen();
     }
 
-    // Method containing what the homeScreen is and does.
-    public static void homeScreen() {
+    public void init() {
+        System.out.println("\nWelcome to Ahi Like It!");
+    }
 
-        System.out.print("\nWelcome to Ahi Like It! Please choose one of the following options: ");
+    // Method containing what the homeScreen is and does.
+    public void homeScreen() {
 
         boolean homeScreenRunning = true;
 
-        int homeScreenIteration = 0;
-
         while (homeScreenRunning) {
-            if (homeScreenIteration >= 1) {
                 System.out.print("Please choose one of the following options: \n");
-            }
-            String homeScreenChoice = InputToolbox.promptChoice("", "\n 1) New Order", "\n 0) Exit");
+            System.out.println("\n 1) New Order \n 0) Exit");
+            int homeScreenChoice = InputToolbox.promptInt("Choice: ", 0, 1);
             switch (homeScreenChoice) {
-                case "1":
-//                    processNewOrderRequest();
+                case 1:
+                    processNewOrderRequest();
                     break;
-                case "0":
+                case 0:
                     System.out.println("Thanks for eating at Ahi Like It! Goodbye.");
                     homeScreenRunning = false;
                     break;
-                default:
-                    //We want to color code warnings like this
-                    System.out.println("Please enter a valid option. Refer to the numbers next to the options.");
-                    break;
             }
-            homeScreenIteration++;
         }
 
     }
 
-    public static void orderScreen() {
+    public void orderScreen() {
 
         //   🧺 Order Screen
         //
@@ -70,7 +64,7 @@ public class UserInterface {
 
     }
 
-    public static void makeABowl() {
+    public void makeABowl() {
 
         //🥖 Add Sandwich Flow
         //
@@ -86,7 +80,7 @@ public class UserInterface {
 
     }
 
-    public static void addADrink() {
+    public void addADrink() {
 
         //    🥤 Add Drink
         //
@@ -95,7 +89,7 @@ public class UserInterface {
 
     }
 
-    public static void addASide() {
+    public void addASide() {
 
         //    🍟 Add Chips
         //
@@ -104,7 +98,7 @@ public class UserInterface {
 
     }
 
-    public static void checkout() {
+    public void checkout() {
 
         //    ✅ Checkout
         //
@@ -116,7 +110,8 @@ public class UserInterface {
     }
 
     public void processNewOrderRequest() {
-        Order newOrder = order(bowls, additionals);
+        order = new Order();
+        orderScreen();
 
     }
 
