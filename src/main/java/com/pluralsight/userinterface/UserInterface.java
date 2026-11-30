@@ -5,25 +5,28 @@ import com.pluralsight.utility.InputToolbox;
 
 public class UserInterface {
 
-    private Order currentOrder;
+    private Order order;
 
-    public UserInterface(Order currentOrder) {
-        this.currentOrder = currentOrder;
+    public UserInterface() {
     }
 
-    public Order getCurrentOrder() {
-        return currentOrder;
+    public Order getOrder() {
+        return order;
     }
 
-    public void setCurrentOrder(Order currentOrder) {
-        this.currentOrder = currentOrder;
+    public void setOrder(Order order) {
+        this.order = order;
     }
 
-    //🏠 Home Screen
+    // Method to call to UserInterface methods and display them in the
+    // fashion and order that is desired. Creates new FileWriter upon init
+    // as well.
+    public void display() {
+        init();
+        homeScreen();
+    }
 
-  //   1) New Order
-    // 0) Exit
-
+    // Method containing what the homeScreen is and does.
     public static void homeScreen() {
 
         System.out.print("\nWelcome to Ahi Like It! Please choose one of the following options: ");
@@ -42,7 +45,7 @@ public class UserInterface {
 //                    processNewOrderRequest();
                     break;
                 case "0":
-                    System.out.println("Goodbye message!");
+                    System.out.println("Thanks for eating at Ahi Like It! Goodbye.");
                     homeScreenRunning = false;
                     break;
                 default:
@@ -55,40 +58,66 @@ public class UserInterface {
 
     }
 
-//    🧺 Order Screen
-//
-//    1) Add Sandwich
-//    2) Add Drink
-//    3) Add Chips
-//    4) Checkout
-//    0) Cancel Order
+    public static void orderScreen() {
 
-//🥖 Add Sandwich Flow
-//
-//    Prompt for:
-//    Bread type
-//    Size
-//    Toppings (user should be able to add extras of each)
-//    Meats
-//            Cheeses
-//    Regular toppings
-//    Sauces
-//    Toasted or not
+        //   🧺 Order Screen
+        //
+        //    1) Add Sandwich
+        //    2) Add Drink
+        //    3) Add Chips
+        //    4) Checkout
+        //    0) Cancel Order
 
-//    🥤 Add Drink
-//
-//    Select drink size and flavor
-//
-//    🍟 Add Chips
-//
-//    Select chip type
-//
-//    ✅ Checkout
-//
-//    Display full order summary and price
-//    Options:
-//    Confirm → generate receipt file
-//    Cancel → discard order
+    }
 
+    public static void makeABowl() {
+
+        //🥖 Add Sandwich Flow
+        //
+        //    Prompt for:
+        //    Bread type
+        //    Size
+        //    Toppings (user should be able to add extras of each)
+        //    Meats
+        //            Cheeses
+        //    Regular toppings
+        //    Sauces
+        //    Toasted or not
+
+    }
+
+    public static void addADrink() {
+
+        //    🥤 Add Drink
+        //
+        //    Select drink size and flavor
+        //
+
+    }
+
+    public static void addASide() {
+
+        //    🍟 Add Chips
+        //
+        //    Select chip type
+        //
+
+    }
+
+    public static void checkout() {
+
+        //    ✅ Checkout
+        //
+        //    Display full order summary and price
+        //    Options:
+        //    Confirm → generate receipt file
+        //    Cancel → discard order
+
+    }
+
+    public void processNewOrderRequest() {
+        Order newOrder = order(bowls, additionals);
+
+    }
 
 }
