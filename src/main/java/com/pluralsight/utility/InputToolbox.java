@@ -95,6 +95,16 @@ public class InputToolbox {
         return answer.toLowerCase();
 
     }
+
+    public static String promptOptions(String question, String[] options) {
+        System.out.println(question);
+        for (int i = 0; i < options.length; i++) {
+            System.out.println(i + 1 + ") " + options[i]);
+        }
+        int choice = promptInt("Which option would you like to choose? \n", 1, options.length);
+        return options[choice - 1];
+    }
+
     //! ----------------------------------------------------------------------------------------------------------------
 
     //! PROMPT FOR A YES/NO
