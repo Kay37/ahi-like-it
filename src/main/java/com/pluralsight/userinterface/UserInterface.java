@@ -89,34 +89,13 @@ public class UserInterface {
 
         System.out.println("Great choice! A couple of questions about your Poke Bowl: ");
 
-        boolean baseMenuRunning = true;
+        String[] baseOptions = new String[4];
+        baseOptions[0] = "White Rice";
+        baseOptions[1] = "Brown Rice";
+        baseOptions[2] = "Greens";
+        baseOptions[3] = "Half & Half";
 
-        while (baseMenuRunning) {
-
-            System.out.println("""
-                    Poke Bowl base:
-                    1) White rice
-                    2) Brown rice
-                    3) Greens
-                    4) Half & Half
-                    5) Changed your mind? Cancel order
-                    """);
-            int base = InputToolbox.promptInt("Choice: ", 1, 4);
-            switch (base) {
-                case 1:
-                    break;
-                case 2:
-                    break;
-                case 3:
-                    break;
-                case 4:
-                    break;
-                case 5:
-                    baseMenuRunning = false;
-                    break;
-            }
-
-        }
+        String baseChoice = InputToolbox.promptOptions("What type of base for your Poke Bowl? ", baseOptions);
 
         //🥖 Add PokeBowl Flow
         //
