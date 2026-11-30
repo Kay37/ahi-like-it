@@ -1,4 +1,4 @@
 package com.pluralsight.models;
 
-public class Additionals {
+public abstract class Additionals {
 }

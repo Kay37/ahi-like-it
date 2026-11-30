@@ -1,10 +1,25 @@
 package com.pluralsight.userinterface;
 
-
+import com.pluralsight.models.Order;
 import com.pluralsight.utility.InputToolbox;
 
 public class UserInterface {
-//🏠 Home Screen
+
+    private Order currentOrder;
+
+    public UserInterface(Order currentOrder) {
+        this.currentOrder = currentOrder;
+    }
+
+    public Order getCurrentOrder() {
+        return currentOrder;
+    }
+
+    public void setCurrentOrder(Order currentOrder) {
+        this.currentOrder = currentOrder;
+    }
+
+    //🏠 Home Screen
 
   //   1) New Order
     // 0) Exit
@@ -24,6 +39,7 @@ public class UserInterface {
             String homeScreenChoice = InputToolbox.promptChoice("", "\n 1) New Order", "\n 0) Exit");
             switch (homeScreenChoice) {
                 case "1":
+//                    processNewOrderRequest();
                     break;
                 case "0":
                     System.out.println("Goodbye message!");
