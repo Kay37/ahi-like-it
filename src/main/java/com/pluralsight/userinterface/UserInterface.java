@@ -1,7 +1,12 @@
 package com.pluralsight.userinterface;
 
 import com.pluralsight.models.Order;
+import com.pluralsight.models.PokeBowlBuilder;
+import com.pluralsight.models.enums.Base;
+import com.pluralsight.models.enums.BowlSize;
 import com.pluralsight.utility.InputToolbox;
+
+import java.util.Arrays;
 
 public class UserInterface {
 
@@ -11,6 +16,7 @@ public class UserInterface {
     //! Constructor for the UserInterface so we can build one in Main
     public UserInterface() {
     }
+
     //! We want a getter for the Order so we can view the contents and calculate a total
     public Order getOrder() {
         return order;
@@ -102,29 +108,35 @@ public class UserInterface {
     //! Method to add a PokeBowl to our order, if the user requested.
     public void processAddPokeBowlRequest() {
 
+        PokeBowlBuilder bowlBuilder = new PokeBowlBuilder();
+        BowlSize[] bowlSizes = BowlSize.values();
+        String[] bowlSizeOptions = new String[bowlSizes.length];
+
+        for (int i = 0; i < bowlSizes.length; i++) {
+            bowlSizeOptions[i] = bowlSizes[i].getDisplayName();
+        }
+
+        String sizeChoice = InputToolbox.promptOptions("What size of Poke Bowl today? \n", bowlSizeOptions);
+
+        BowlSize userSizeChoice = Arrays.stream(bowlSizes).filter(bowlSize -> bowlSize.getDisplayName().equals(sizeChoice)).findFirst().orElseThrow();
+
+        bowlBuilder.bowlSize(userSizeChoice);
+
         System.out.println("\nGreat choice!\n");
         //! Creating a String Array that holds our multiple options, so that the promptOptions helper method
         //! has an Array to loop over and input validate cleanly.
-        String[] baseOptions = new String[4];
-        baseOptions[0] = "White Rice";
-        baseOptions[1] = "Brown Rice";
-        baseOptions[2] = "Greens";
-        baseOptions[3] = "Half & Half";
+        Base[] bowlBases = Base.values();
+        String[] baseOptionStrings = new String[bowlBases.length];
+        for (int i = 0; i < bowlBases.length; i++) {
+            baseOptionStrings[i] = bowlBases[i].getDisplayName();
+        }
 
         //! Storing user's choice of base for the PokeBowl so we can build the order later with this variable.
-        String baseChoice = InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptions);
+        String baseChoice = InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
 
-        // Add PokeBowl Flow
-        //
-        //    Prompt for:
-        //    Base type (White Rice, Brown Rice, Greens, Half & Half)
-        //    Size
-        //    Toppings (user should be able to add extras of each)
-        //    Proteins
-        //    Regular toppings & Sauces
-        //    Premium toppings
-        //    Make It Lava or not
+        Base userBaseChoice = Arrays.stream(bowlBases).filter(base -> base.getDisplayName().equals(baseChoice)).findFirst().orElseThrow();
 
+        bowlBuilder.bowlBase(userBaseChoice);
     }
 
     public void processAddDrinkRequest() {
