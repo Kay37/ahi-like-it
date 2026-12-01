@@ -9,14 +9,14 @@ import java.util.List;
 public class PokeBowl extends MenuItem {
 
     private final BowlSize size;
-    private final Base base;
+    private final Base bowlBase;
     private final List<Topping> toppings;
     private final boolean lava;
 
-    public PokeBowl(BowlSize size, Base base, List<Topping> toppings, boolean lava) {
+    public PokeBowl(BowlSize size, Base bowlBase, List<Topping> toppings, boolean lava) {
         super(size.getDisplayName() + " Poke Bowl");
         this.size = size;
-        this.base = base;
+        this.bowlBase = bowlBase;
         this.toppings = List.copyOf(toppings);
         this.lava = lava;
     }
@@ -25,8 +25,8 @@ public class PokeBowl extends MenuItem {
         return size;
     }
 
-    public Base getBase() {
-        return base;
+    public Base getBowlBase() {
+        return bowlBase;
     }
 
     public List<Topping> getToppings() {
