@@ -6,6 +6,13 @@ import java.math.BigDecimal;
 //! Every child of MenuItem will have a name and have a getPrice() method
 public abstract class MenuItem implements Priceable {
 
-    private String name;
+    private final String name;
 
+    public MenuItem(String name) {
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
 }
