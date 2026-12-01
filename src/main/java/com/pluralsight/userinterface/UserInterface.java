@@ -31,7 +31,7 @@ public class UserInterface {
         homeScreen();
     }
 
-    //! For my Ink and Needle Ledger, I had an iteration count so I knew when
+    //! For my Ink and Needle Ledger, I had an iteration count, so I knew when
     //! to print only the welcome message versus the initial welcome message + menu
     //! This got removed and replaced with init, which I can call within display()
     //! which fixes my jimmy-rigged way of getting the right timing / order.
@@ -73,10 +73,10 @@ public class UserInterface {
         boolean orderScreenRunning = true;
 
         while (orderScreenRunning) {
-            System.out.print("Please choose one of the following options: \n");
+            System.out.print("\nPlease choose one of the following options: \n");
 
             System.out.println("\n 1) Add Poke Bowl \n 2) Add Drink \n 3) Add Spam Musubi \n 4) Checkout \n 0) Cancel Order");
-            int orderScreenChoice = InputToolbox.promptInt("Choice: ", 0, 4);
+            int orderScreenChoice = InputToolbox.promptInt("\nChoice: ", 0, 4);
             switch (orderScreenChoice) {
                 case 1:
                     processAddPokeBowlRequest();
@@ -91,7 +91,7 @@ public class UserInterface {
                     processCheckoutRequest();
                     break;
                 case 0:
-                    System.out.println("Cancelling order and returning to home screen.");
+                    System.out.println("\nCancelling order and returning to home screen.");
                     order = null;
                     orderScreenRunning = false;
                     break;
@@ -102,7 +102,7 @@ public class UserInterface {
     //! Method to add a PokeBowl to our order, if the user requested.
     public void processAddPokeBowlRequest() {
 
-        System.out.println("Great choice! A couple of questions about your Poke Bowl: ");
+        System.out.println("\nGreat choice!\n");
         //! Creating a String Array that holds our multiple options, so that the promptOptions helper method
         //! has an Array to loop over and input validate cleanly.
         String[] baseOptions = new String[4];
@@ -112,7 +112,7 @@ public class UserInterface {
         baseOptions[3] = "Half & Half";
 
         //! Storing user's choice of base for the PokeBowl so we can build the order later with this variable.
-        String baseChoice = InputToolbox.promptOptions("What type of base for your Poke Bowl? ", baseOptions);
+        String baseChoice = InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptions);
 
         // Add PokeBowl Flow
         //
