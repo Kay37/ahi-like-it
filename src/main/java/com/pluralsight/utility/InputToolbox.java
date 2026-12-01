@@ -118,7 +118,7 @@ public class InputToolbox {
         //? Call to our promptInt() method, with the max value accepted being options.length because we only want
         //? them to be able to choose from numbers within our actual range for the options. If we just put 100 for max
         //? the user could put 95 even though there may not be 95 options.
-        int choice = promptInt("Which option would you like to choose? \n", 1, options.length);
+        int choice = promptInt("\nWhich option would you like to choose? ", 1, options.length);
         //? Handing back the option stored at the index within the Array that matches the user's choice. we
         //? subtract one from their choice because of our earlier i + 1. We had to do +1 and -1 because
         //? arrays start at 0, not 1. So if the user chooses 1, that would actually be the 2nd option.
