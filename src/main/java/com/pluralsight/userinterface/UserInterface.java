@@ -76,6 +76,14 @@ public class UserInterface {
         //! Refer to logic explanation of menu from homeScreen above.
 
         while (order != null) {
+
+            if (order.isValid()) {
+                System.out.println("\nYour order: \n");
+                printOrderItems();
+                System.out.println("---".repeat(12));
+            } else {
+                System.out.println("Your order is currently empty.");
+            }
             System.out.print("\nPlease choose one of the following options: \n");
 
             System.out.println("\n 1) Add Poke Bowl \n 2) Add Drink \n 3) Add Spam Musubi \n 4) Checkout \n 0) Cancel Order");
@@ -346,7 +354,7 @@ public class UserInterface {
         order.addItem(newSpamMusubi);
         if (userMusubiTypeChoice == MusubiType.EGG) {
             System.out.println("You've added an " + newSpamMusubi.getName() +
-                    " to your order for $" +  newSpamMusubi.getPrice());
+                    " to your order for $" + newSpamMusubi.getPrice());
         } else {
             System.out.println("You've added a " + newSpamMusubi.getName() +
                     " to your order for $" + newSpamMusubi.getPrice());
@@ -362,12 +370,8 @@ public class UserInterface {
             return;
         }
 
-        int itemCount = 1;
         System.out.println("\nYour order: \n");
-        for (MenuItem item : order.getItems()) {
-            System.out.println(itemCount + ") $" + item.getPrice() + " " + item.getDescription());
-            itemCount++;
-        }
+        printOrderItems();
         System.out.println("---".repeat(10));
         System.out.println("Your total is: $" + order.calculateTotal());
 
@@ -402,6 +406,14 @@ public class UserInterface {
         order = new Order();
         orderScreen();
 
+    }
+
+    private void printOrderItems() {
+        int itemCount = 1;
+        for (MenuItem item : order.getItems()) {
+            System.out.println(itemCount + ") $" + item.getPrice() + " " + item.getDescription());
+            itemCount++;
+        }
     }
 
 }
