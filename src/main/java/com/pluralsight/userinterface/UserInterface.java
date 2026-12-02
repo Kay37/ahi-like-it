@@ -195,58 +195,69 @@ public class UserInterface {
         //? is returned to the UserInterface class (who called it), which allows calls to be chained.
         bowlBuilder.bowlBase(userBaseChoice);
 
+        //? This is an int to count how many Topping objects were actually added to our PokeBowl. It will increase
+        //? if toppings get added.
+        int howManyToppingsAdded = 0;
+
         //? For each Category constant that we are calling category from the Array of constants returned from
         //? Category.values()
-        for (Category category : Category.values()) {
-            //? Stream the ToppingType.values() method's returned Array, and filter it by each toppingType we use
-            //? the getCategory getter and see if it matches the current category Constant. If it does, put it in
-            //? a ToppingType[] array with .toArray. We called this new array categoryToppings.
-            ToppingType[] categoryToppings =
-                    Arrays.stream(ToppingType.values())
-                            .filter(toppingType -> toppingType.getCategory().equals(category))
-                            .toArray(ToppingType[]::new);
+
+        do {
+            for (Category category : Category.values()) {
+                //? Stream the ToppingType.values() method's returned Array, and filter it by each toppingType we use
+                //? the getCategory getter and see if it matches the current category Constant. If it does, put it in
+                //? a ToppingType[] array with .toArray. We called this new array categoryToppings.
+                ToppingType[] categoryToppings =
+                        Arrays.stream(ToppingType.values())
+                                .filter(toppingType -> toppingType.getCategory().equals(category))
+                                .toArray(ToppingType[]::new);
 
 
-            //? We are creating a new String[] Array that we can use to display to the user. The size of this String
-            //? Array is the length of our categoryToppings array that we made just a bit ago, but we're adding
-            //? + 1 to the size because that extra slot in the Array will be held by "Done" which allows the user
-            //? to quit adding toppings / leave the loop. If we didn't do +1, "Done" would get placed at the last
-            //? slot in the Array, then my for loop would fill every slot (including last slot) and "Done" would be
-            //? discarded, meaning the user could never leave the topping loop and the program keeps asking forever.
-            String[] categoryToppingNames = new String[categoryToppings.length + 1];
-            //? The last spot will ALWAYS be equal to "Done"
-            categoryToppingNames[categoryToppingNames.length - 1] = "Done";
+                //? We are creating a new String[] Array that we can use to display to the user. The size of this String
+                //? Array is the length of our categoryToppings array that we made just a bit ago, but we're adding
+                //? + 1 to the size because that extra slot in the Array will be held by "Done" which allows the user
+                //? to quit adding toppings / leave the loop. If we didn't do +1, "Done" would get placed at the last
+                //? slot in the Array, then my for loop would fill every slot (including last slot) and "Done" would be
+                //? discarded, meaning the user could never leave the topping loop and the program keeps asking forever.
+                String[] categoryToppingNames = new String[categoryToppings.length + 1];
+                //? The last spot will ALWAYS be equal to "Done"
+                categoryToppingNames[categoryToppingNames.length - 1] = "Done";
 
-            for (int i = 0; i < categoryToppings.length; i++) {
-                categoryToppingNames[i] = categoryToppings[i].getDisplayName();
-            }
-
-            boolean addToppingLoop = true;
-
-            do {
-
-                String toppingChoice =
-                        InputToolbox.promptOptions("\nWhat topping would you like to add? Choose from "
-                                + category.getDisplayName() + ":", categoryToppingNames);
-
-                if (toppingChoice.equalsIgnoreCase("Done")) {
-                    addToppingLoop = false;
-                } else {
-                    ToppingType userToppingChoice =
-                            Arrays.stream(categoryToppings)
-                                    .filter(toppingType -> toppingType.getDisplayName().equals(toppingChoice))
-                                    .findFirst()
-                                    .orElseThrow();
-
-                    boolean wantsExtra =
-                            InputToolbox.promptYesNo("Would you like an extra portion of " + toppingChoice + "?");
-
-                    Topping newTopping = new Topping(userToppingChoice, wantsExtra);
-
-                    bowlBuilder.addTopping(newTopping);
+                for (int i = 0; i < categoryToppings.length; i++) {
+                    categoryToppingNames[i] = categoryToppings[i].getDisplayName();
                 }
-            } while (addToppingLoop);
-        }
+
+                boolean addToppingLoop = true;
+
+                do {
+
+                    String toppingChoice =
+                            InputToolbox.promptOptions("\nWhat topping would you like to add? Choose from "
+                                    + category.getDisplayName() + ":", categoryToppingNames);
+
+                    if (toppingChoice.equalsIgnoreCase("Done")) {
+                        addToppingLoop = false;
+                    } else {
+                        ToppingType userToppingChoice =
+                                Arrays.stream(categoryToppings)
+                                        .filter(toppingType -> toppingType.getDisplayName().equals(toppingChoice))
+                                        .findFirst()
+                                        .orElseThrow();
+
+                        boolean wantsExtra =
+                                InputToolbox.promptYesNo("Would you like an extra portion of " + toppingChoice + "?");
+
+                        Topping newTopping = new Topping(userToppingChoice, wantsExtra);
+                        bowlBuilder.addTopping(newTopping);
+                        howManyToppingsAdded++;
+                    }
+                } while (addToppingLoop);
+            }
+            if (howManyToppingsAdded == 0) {
+                System.out.println("\nUh oh! As per Ahi-Like-It policy, a Poke Bowl must contain at least one topping!" +
+                        " Please add a topping to continue building");
+            }
+        } while (howManyToppingsAdded == 0);
 
         boolean lava =
                 InputToolbox.promptYesNo("Would you like to Make It Lava? (Spicy Mayo seared on top)");
