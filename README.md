@@ -1,0 +1,3 @@
+# Ahi Like It
+Summary:
+Ahi Like It (a pun on "I like it") is a Hawaiian poke bowl shop, and this is its terminal-based point-of-sale app. I came up with the idea and the name while brainstorming at my hungriest, and the food that sounded best to me is what I went with. I also have Hawaiian heritage. Customers build their own Poke Bowls step by step, in the flow of a store like Chipotle. There are also Hawaiian-themed drinks, and Spam Musubi as a side in three kinds: Classic, Teriyaki or Egg. When the order is done, the app shows a checkout summary with a total calculated from every item, including how each bowl was built (toppings, topping tiers and extras), and saves the order as a receipt file in a receipts folder.
