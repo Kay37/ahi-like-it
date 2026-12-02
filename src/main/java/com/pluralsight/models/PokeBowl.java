@@ -45,4 +45,20 @@ public class PokeBowl extends MenuItem {
         price = price.add(toppings.stream().map(Topping::getPrice).reduce(BigDecimal.ZERO, BigDecimal::add));
         return price;
     }
+
+    @Override
+    public String getDescription() {
+        String description = getName() + "\n     Base: " + getBowlBase().getDisplayName();
+        for (Topping topping : toppings) {
+            if (topping.hasExtra()) {
+                description += "\n     " + topping.getToppingType().getCategory().getDisplayName() + ": " + topping.getToppingType().getDisplayName() + " (extra)";
+            } else {
+                description += "\n     " + topping.getToppingType().getCategory().getDisplayName() + ": " + topping.getToppingType().getDisplayName();
+            }
+        }
+        if (isLava()) {
+            description += "\n     Make It Lava";
+        }
+        return description;
+    }
 }
