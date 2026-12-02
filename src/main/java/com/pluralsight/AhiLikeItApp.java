@@ -1,6 +1,5 @@
 package com.pluralsight;
 
-import com.pluralsight.models.Order;
 import com.pluralsight.userinterface.UserInterface;
 
 public class AhiLikeItApp {
@@ -10,5 +9,4 @@ public class AhiLikeItApp {
         UserInterface ui = new UserInterface();
         ui.display();
     }
-
 }

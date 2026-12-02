@@ -51,9 +51,11 @@ public class PokeBowl extends MenuItem {
         String description = getName() + "\n     Base: " + getBowlBase().getDisplayName();
         for (Topping topping : toppings) {
             if (topping.hasExtra()) {
-                description += "\n     " + topping.getToppingType().getCategory().getDisplayName() + ": " + topping.getToppingType().getDisplayName() + " (extra)";
+                description += "\n     " + topping.getToppingType().getCategory().getDisplayName() +
+                        ": " + topping.getToppingType().getDisplayName() + " (extra)";
             } else {
-                description += "\n     " + topping.getToppingType().getCategory().getDisplayName() + ": " + topping.getToppingType().getDisplayName();
+                description += "\n     " + topping.getToppingType().getCategory().getDisplayName() +
+                        ": " + topping.getToppingType().getDisplayName();
             }
         }
         if (isLava()) {
