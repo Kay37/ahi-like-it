@@ -177,21 +177,44 @@ public class UserInterface {
         String baseChoice =
                 InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
 
+        //? Our InputToolbox method promptOptions translated the user's typed number into the matching option text
+        //? from the array. We saved that text as a String called baseChoice, and are seeing which Constant from bowlBases
+        //? matches. So we turn bowlBases (our Base[] array) into a Stream with Arrays.stream, filter every
+        //? base value to compare each base value's display name and see if it equals the user's String input (baseChoice)
+        //? if it does, we get the entire Constant back, not just the display name. We don't need to continue filtering
+        //? after we find the first match so it's just findFirst() and see if our box contains a Base or does not and
+        //? orElseThrow() throws if the box is empty.
+
         Base userBaseChoice =
                 Arrays.stream(bowlBases)
                         .filter(base -> base.getDisplayName().equals(baseChoice))
                         .findFirst()
                         .orElseThrow();
 
+        //? Then, we call the Builder to save the user's base choice as the Base for this bowl. Then, the Builder
+        //? is returned to the UserInterface class (who called it), which allows calls to be chained.
         bowlBuilder.bowlBase(userBaseChoice);
 
+        //? For each Category constant that we are calling category from the Array of constants returned from
+        //? Category.values()
         for (Category category : Category.values()) {
+            //? Stream the ToppingType.values() method's returned Array, and filter it by each toppingType we use
+            //? the getCategory getter and see if it matches the current category Constant. If it does, put it in
+            //? a ToppingType[] array with .toArray. We called this new array categoryToppings.
             ToppingType[] categoryToppings =
                     Arrays.stream(ToppingType.values())
                             .filter(toppingType -> toppingType.getCategory().equals(category))
                             .toArray(ToppingType[]::new);
 
+
+            //? We are creating a new String[] Array that we can use to display to the user. The size of this String
+            //? Array is the length of our categoryToppings array that we made just a bit ago, but we're adding
+            //? + 1 to the size because that extra slot in the Array will be held by "Done" which allows the user
+            //? to quit adding toppings / leave the loop. If we didn't do +1, "Done" would get placed at the last
+            //? slot in the Array, then my for loop would fill every slot (including last slot) and "Done" would be
+            //? discarded, meaning the user could never leave the topping loop and the program keeps asking forever.
             String[] categoryToppingNames = new String[categoryToppings.length + 1];
+            //? The last spot will ALWAYS be equal to "Done"
             categoryToppingNames[categoryToppingNames.length - 1] = "Done";
 
             for (int i = 0; i < categoryToppings.length; i++) {
