@@ -1,9 +1,13 @@
 package com.pluralsight.userinterface;
 
 import com.pluralsight.models.Order;
+import com.pluralsight.models.PokeBowl;
 import com.pluralsight.models.PokeBowlBuilder;
+import com.pluralsight.models.Topping;
 import com.pluralsight.models.enums.Base;
 import com.pluralsight.models.enums.BowlSize;
+import com.pluralsight.models.enums.Category;
+import com.pluralsight.models.enums.ToppingType;
 import com.pluralsight.utility.InputToolbox;
 
 import java.util.Arrays;
@@ -174,12 +178,51 @@ public class UserInterface {
                 InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
 
         Base userBaseChoice =
-                Arrays.stream(bowlBases).
-                        filter(base -> base.getDisplayName().equals(baseChoice))
+                Arrays.stream(bowlBases)
+                        .filter(base -> base.getDisplayName().equals(baseChoice))
                         .findFirst()
                         .orElseThrow();
 
         bowlBuilder.bowlBase(userBaseChoice);
+
+        for (Category category : Category.values()) {
+            ToppingType[] categoryToppings =
+                    Arrays.stream(ToppingType.values())
+                            .filter(toppingType -> toppingType.getCategory().equals(category))
+                            .toArray(ToppingType[]::new);
+            String[] categoryToppingNames = new String[categoryToppings.length];
+            for (int i = 0; i < categoryToppings.length; i++) {
+                categoryToppingNames[i] = categoryToppings[i].getDisplayName();
+            }
+            String toppingChoice =
+                    InputToolbox.promptOptions("\nWhat topping would you like to add? Choose from "
+                            + category.getDisplayName() + ":", categoryToppingNames);
+
+            ToppingType userToppingChoice =
+                    Arrays.stream(categoryToppings)
+                            .filter(toppingType -> toppingType.getDisplayName().equals(toppingChoice))
+                            .findFirst()
+                            .orElseThrow();
+
+            boolean wantsExtra =
+                    InputToolbox.promptYesNo("Would you like an extra portion of " + toppingChoice + "?");
+
+            Topping newTopping = new Topping(userToppingChoice, wantsExtra);
+
+            bowlBuilder.addTopping(newTopping);
+        }
+
+        boolean lava =
+                InputToolbox.promptYesNo("Would you like to Make It Lava? (Spicy Mayo seared on top)");
+        bowlBuilder.lava(lava);
+
+        PokeBowl newPokeBowl = bowlBuilder.build();
+
+        order.addItem(newPokeBowl);
+
+        System.out.println("You've added a " + newPokeBowl.getName()
+                + " to your order, which costs $" + newPokeBowl.getPrice() + ".");
+
     }
 
     public void processAddDrinkRequest() {
