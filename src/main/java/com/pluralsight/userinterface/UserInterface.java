@@ -73,9 +73,8 @@ public class UserInterface {
     public void orderScreen() {
 
         //! Refer to logic explanation of menu from homeScreen above.
-        boolean orderScreenRunning = true;
 
-        while (orderScreenRunning) {
+        while (order != null) {
             System.out.print("\nPlease choose one of the following options: \n");
 
             System.out.println("\n 1) Add Poke Bowl \n 2) Add Drink \n 3) Add Spam Musubi \n 4) Checkout \n 0) Cancel Order");
@@ -96,7 +95,6 @@ public class UserInterface {
                 case 0:
                     System.out.println("\nCancelling order and returning to home screen.");
                     order = null;
-                    orderScreenRunning = false;
                     break;
             }
         }
@@ -248,7 +246,7 @@ public class UserInterface {
                 } while (addToppingLoop);
             }
             if (howManyToppingsAdded == 0) {
-                System.out.println("\nUh oh! As per Ahi-Like-It policy, a Poke Bowl must contain at least one topping!" +
+                System.out.println("\nUh oh! As per Ahi Like It policy, a Poke Bowl must contain at least one topping!" +
                         " Please add a topping to continue building");
             }
         } while (howManyToppingsAdded == 0);
@@ -358,6 +356,36 @@ public class UserInterface {
 
     public void processCheckoutRequest() {
 
+        if (order.getItems().isEmpty()) {
+            System.out.println("There are no items in your order! You have to have at least one item to checkout.");
+            return;
+        }
+
+        int itemCount = 1;
+        System.out.println("\nYour order: \n");
+        for (MenuItem item : order.getItems()) {
+            System.out.println(itemCount + ") " + item.getName() + ": $" + item.getPrice());
+            itemCount++;
+        }
+        System.out.println("---".repeat(10));
+        System.out.println("Your total is: $" + order.calculateTotal());
+
+        System.out.println("Please choose one of the options below: ");
+        System.out.println("\n1) Confirm Order\n0) Cancel Order");
+        int checkoutChoice = InputToolbox.promptInt("\nChoice: \n", 0, 1);
+
+        switch (checkoutChoice) {
+            case 1:
+                System.out.println("Order confirmed! Thank you for eating at Ahi Like It!\n");
+                order.confirm();
+                //TODO Call to ReceiptWriter to write order to receipt, when complete
+                order = null;
+                break;
+            case 0:
+                System.out.println("Order cancelled! Thank you for eating at Ahi Like It!\n");
+                order = null;
+                break;
+        }
         //    ✅ Checkout
         //
         //    Display full order summary and price
