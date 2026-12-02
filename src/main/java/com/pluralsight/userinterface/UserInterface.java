@@ -30,8 +30,7 @@ public class UserInterface {
     String goodbyeMessage = "\nThanks for eating at Ahi Like It! Goodbye.";
 
     //! Method to call to UserInterface methods and display them in the
-    //! fashion and order that is desired. Creates new FileWriter upon init
-    //! as well.
+    //! fashion and order that is desired.
     public void display() {
         init();
         homeScreen();
@@ -108,18 +107,57 @@ public class UserInterface {
     //! Method to add a PokeBowl to our order, if the user requested.
     public void processAddPokeBowlRequest() {
 
+
+        //? Creating a Builder object from our PokeBowlBuilder class to allow us to Build PokeBowl objects choice by
+        //? choice.
         PokeBowlBuilder bowlBuilder = new PokeBowlBuilder();
+
+        //? This creates an Array containing each value from our BowlSize enum. We call it bowlSizes and set it to
+        //? contain what BowlSize's built in values() method returns. The values() method returns a new array holding
+        //? every constant we created in the enum, in the order we declared them. The Java Compiler writes every
+        //? values() method.
         BowlSize[] bowlSizes = BowlSize.values();
+        //? Creating a String Array called bowlSizeOptions, and we set the correct size of the Array by passing in
+        //? the length of our bowlSizes Array, as bowlSizes.length holds an int. Before our loop, every index in this
+        //? Array is equal to null.
         String[] bowlSizeOptions = new String[bowlSizes.length];
 
+        //? for loop - start at 0, loop so long as 'i' is less than how many values are within the bowlSizes Array.
         for (int i = 0; i < bowlSizes.length; i++) {
+            //? On every pass, set String Array's index (starting at 0) to hold the display name that exists at the same
+            //? index within the enum value Array.
             bowlSizeOptions[i] = bowlSizes[i].getDisplayName();
         }
+        //? Prompting the user, using a helper method, for the desired size of their Poke Bowl and providing our
+        //? String Array that we just procured as the list of options. Storing their answer within String sizeChoice.
+        String sizeChoice =
+                InputToolbox.promptOptions("What size of Poke Bowl today? \n", bowlSizeOptions);
 
-        String sizeChoice = InputToolbox.promptOptions("What size of Poke Bowl today? \n", bowlSizeOptions);
 
-        BowlSize userSizeChoice = Arrays.stream(bowlSizes).filter(bowlSize -> bowlSize.getDisplayName().equals(sizeChoice)).findFirst().orElseThrow();
+        //? We need the actual BowlSize value, not just a String. So we turn our bowlSizes Array into a stream, filter
+        //? by grabbing each bowlSize display name, and find the first one that equals the user's answer. If we don't
+        //? find a match, throw an exception.
 
+        // ! BREAKING THIS DOWN FURTHER -
+        // ! Arrays.stream(bowlSizes) is a stream of BowlSize constants.
+        // ! filter() compares EACH constant's display name using the getter we created - BUT it keeps the WHOLE constant
+        // ! not just the display name.
+        // ! findFirst() returns an Optional <BowlSize>. This is just a box - it COULD hold one BowlSize, or nothing.
+        // ! orElseThrow() opens the box. If a BowlSize is in it, I get it. If the box is empty, it throws.
+
+        //! The lambda asks a yes or no - bowlSize -> bowlSize.getDisplayName().equals(sizeChoice) returns true or false
+        //! for each constant. filter then lets through every constant that returned true, and discards the others.
+        //! findFirst() takes the first one that got through and puts it in the Optional box.
+        BowlSize userSizeChoice =
+                Arrays.stream(bowlSizes)
+                        .filter(bowlSize -> bowlSize.getDisplayName().equals(sizeChoice))
+                        .findFirst()
+                        .orElseThrow();
+
+        //? Call to our bowlBuilder Object. This method stores the BowlSize, or the size of the bowl, if we hand it to
+        //? the method (userSizeChoice). The method then returns the builder object itself to whoever called it - which
+        //? is the UserInterface in this case. Why does this method need to return anything? Why not void? It lets us
+        //? chain calls - bowlBuilder.bowlSize().bowlBase() is possible because it gets returned after every call.
         bowlBuilder.bowlSize(userSizeChoice);
 
         System.out.println("\nGreat choice!\n");
@@ -132,9 +170,14 @@ public class UserInterface {
         }
 
         //! Storing user's choice of base for the PokeBowl so we can build the order later with this variable.
-        String baseChoice = InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
+        String baseChoice =
+                InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
 
-        Base userBaseChoice = Arrays.stream(bowlBases).filter(base -> base.getDisplayName().equals(baseChoice)).findFirst().orElseThrow();
+        Base userBaseChoice =
+                Arrays.stream(bowlBases).
+                        filter(base -> base.getDisplayName().equals(baseChoice))
+                        .findFirst()
+                        .orElseThrow();
 
         bowlBuilder.bowlBase(userBaseChoice);
     }
@@ -150,7 +193,7 @@ public class UserInterface {
 
     public void processAddSpamMusubiRequest() {
 
-        //    🍟 Add Spam Musubi
+        //     Add Spam Musubi
         //
         //    How many?
         //
