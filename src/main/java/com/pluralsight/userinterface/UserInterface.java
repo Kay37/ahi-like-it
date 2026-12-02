@@ -1,13 +1,7 @@
 package com.pluralsight.userinterface;
 
-import com.pluralsight.models.Order;
-import com.pluralsight.models.PokeBowl;
-import com.pluralsight.models.PokeBowlBuilder;
-import com.pluralsight.models.Topping;
-import com.pluralsight.models.enums.Base;
-import com.pluralsight.models.enums.BowlSize;
-import com.pluralsight.models.enums.Category;
-import com.pluralsight.models.enums.ToppingType;
+import com.pluralsight.models.*;
+import com.pluralsight.models.enums.*;
 import com.pluralsight.utility.InputToolbox;
 
 import java.util.Arrays;
@@ -273,13 +267,63 @@ public class UserInterface {
 
     }
 
+    //! A method to add a drink to the order, if requested by the user
     public void processAddDrinkRequest() {
 
-        //    🥤 Add Drink
-        //
-        //    Select drink size and flavor
-        //
+        DrinkType[] drinkTypes = DrinkType.values();
+        String[] drinkTypeNames = new String[drinkTypes.length];
+        for (int i = 0; i < drinkTypes.length; i++) {
+            drinkTypeNames[i] = drinkTypes[i].getDisplayName();
+        }
 
+        String drinkTypeChoice =
+                InputToolbox.promptOptions("What kind of drink would you like? \n", drinkTypeNames);
+
+        DrinkType userDrinkTypeChoice =
+                Arrays.stream(drinkTypes)
+                        .filter(type -> type.getDisplayName().equals(drinkTypeChoice))
+                        .findFirst()
+                        .orElseThrow();
+
+        DrinkSize[] drinkSizes = DrinkSize.values();
+        String[] drinkSizeNames = new String[drinkSizes.length];
+        for (int i = 0; i < drinkSizes.length; i++) {
+            drinkSizeNames[i] = drinkSizes[i].getDisplayName();
+        }
+
+        String drinkSizeChoice =
+                InputToolbox.promptOptions("What size " + userDrinkTypeChoice.getDisplayName() +
+                        "? \n", drinkSizeNames);
+
+        DrinkSize userDrinkSizeChoice =
+                Arrays.stream(drinkSizes)
+                        .filter(size -> size.getDisplayName().equals(drinkSizeChoice))
+                        .findFirst()
+                        .orElseThrow();
+
+        Drink newDrink;
+
+        if (userDrinkTypeChoice == DrinkType.HAWAIIAN_MOON) {
+            DrinkFlavor[] drinkFlavors = DrinkFlavor.values();
+            String[] drinkFlavorNames = new String[drinkFlavors.length];
+            for (int i = 0; i < drinkFlavors.length; i++) {
+                drinkFlavorNames[i] = drinkFlavors[i].getDisplayName();
+            }
+
+            String drinkFlavorChoice =
+                    InputToolbox.promptOptions("What flavor of Hawaiian Moon today? \n", drinkFlavorNames);
+            DrinkFlavor userDrinkFlavorChoice =
+                    Arrays.stream(drinkFlavors)
+                            .filter(flavor -> flavor.getDisplayName().equals(drinkFlavorChoice))
+                            .findFirst()
+                            .orElseThrow();
+            newDrink = new Drink(userDrinkSizeChoice, userDrinkTypeChoice, userDrinkFlavorChoice);
+        } else {
+            newDrink = new Drink(userDrinkSizeChoice, userDrinkTypeChoice);
+        }
+        order.addItem(newDrink);
+        System.out.println("You've added a " + newDrink.getName() + " to your order for $" + newDrink.getPrice());
+        System.out.println("Your current total is: $" + order.calculateTotal());
     }
 
     public void processAddSpamMusubiRequest() {
