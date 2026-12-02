@@ -55,6 +55,10 @@ public class Order {
         confirmed = true;
     }
 
+    public boolean isValid() {
+        return !items.isEmpty();
+    }
+
     @Override
     public String toString() {
         LocalDateTime localDateTime = LocalDateTime.now();
