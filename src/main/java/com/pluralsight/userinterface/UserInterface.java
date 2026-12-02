@@ -365,7 +365,7 @@ public class UserInterface {
         int itemCount = 1;
         System.out.println("\nYour order: \n");
         for (MenuItem item : order.getItems()) {
-            System.out.println(itemCount + ") " + item.getName() + ": $" + item.getPrice());
+            System.out.println(itemCount + ") $" + item.getPrice() + " " + item.getDescription());
             itemCount++;
         }
         System.out.println("---".repeat(10));

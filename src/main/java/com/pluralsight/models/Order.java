@@ -66,7 +66,7 @@ public class Order {
         String orderItems = "";
         int itemCount = 1;
         for (MenuItem item : items) {
-            orderItems += itemCount + ") " + item.getName() + " $" + item.getPrice() + "\n";
+            orderItems += itemCount + ") $" + item.getPrice() + " " + item.getDescription() + "\n";
             itemCount++;
         }
 
