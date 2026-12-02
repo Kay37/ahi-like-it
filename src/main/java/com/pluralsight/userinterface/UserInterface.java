@@ -328,10 +328,31 @@ public class UserInterface {
 
     public void processAddSpamMusubiRequest() {
 
-        //     Add Spam Musubi
-        //
-        //    How many?
-        //
+        MusubiType[] musubiTypes = MusubiType.values();
+        String[] musubiTypeNames = new String[musubiTypes.length];
+        for (int i = 0; i < musubiTypes.length; i++) {
+            musubiTypeNames[i] = musubiTypes[i].getDisplayName();
+        }
+
+        String musubiTypeChoice =
+                InputToolbox.promptOptions("What kind of Musubi would you like? \n", musubiTypeNames);
+
+        MusubiType userMusubiTypeChoice =
+                Arrays.stream(musubiTypes)
+                        .filter(musubiType -> musubiType.getDisplayName().equals(musubiTypeChoice))
+                        .findFirst()
+                        .orElseThrow();
+
+        SpamMusubi newSpamMusubi = new SpamMusubi(userMusubiTypeChoice);
+        order.addItem(newSpamMusubi);
+        if (userMusubiTypeChoice == MusubiType.EGG) {
+            System.out.println("You've added an " + newSpamMusubi.getName() +
+                    " to your order for $" +  newSpamMusubi.getPrice());
+        } else {
+            System.out.println("You've added a " + newSpamMusubi.getName() +
+                    " to your order for $" + newSpamMusubi.getPrice());
+        }
+        System.out.println("Your current total is: $" + order.calculateTotal());
 
     }
 
