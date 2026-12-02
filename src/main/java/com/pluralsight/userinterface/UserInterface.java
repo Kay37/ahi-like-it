@@ -3,6 +3,7 @@ package com.pluralsight.userinterface;
 import com.pluralsight.models.*;
 import com.pluralsight.models.enums.*;
 import com.pluralsight.utility.InputToolbox;
+import com.pluralsight.utility.ReceiptWriter;
 
 import java.util.Arrays;
 
@@ -378,7 +379,7 @@ public class UserInterface {
             case 1:
                 System.out.println("Order confirmed! Thank you for eating at Ahi Like It!\n");
                 order.confirm();
-                //TODO Call to ReceiptWriter to write order to receipt, when complete
+                ReceiptWriter.saveReceipt(order);
                 order = null;
                 break;
             case 0:

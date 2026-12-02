@@ -1,6 +1,8 @@
 package com.pluralsight.models;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,6 +53,26 @@ public class Order {
 
     public void confirm() {
         confirmed = true;
+    }
+
+    @Override
+    public String toString() {
+        LocalDateTime localDateTime = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy - hh:mm:ss a");
+        String formattedDate = localDateTime.format(formatter);
+
+        String header = "Ahi Like It - Hawaiian Poke Bowls\n" + formattedDate + "\nItems: \n----------------------\n";
+
+        String orderItems = "";
+        int itemCount = 1;
+        for (MenuItem item : items) {
+            orderItems += itemCount + ") " + item.getName() + " $" + item.getPrice() + "\n";
+            itemCount++;
+        }
+
+        String footer = "----------------------\nTotal: $" +  calculateTotal();
+
+        return header + orderItems + footer;
     }
 
 }
