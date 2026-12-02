@@ -38,8 +38,14 @@ public class Order {
     //! it will loop over every item in the list and add up their prices.
     public BigDecimal calculateTotal() {
         BigDecimal total = BigDecimal.ZERO;
-        //TODO: once MenuItem() has getPrice();
-        // for (MenuItem item : items) {total = total.add(item.getPrice()); }
+        for (MenuItem item : items) {
+            //? We have to do total = total.add and not just total.add because a BigDecimal is immutable. .add can't
+            //? change the original BigDecimal total as it's "the final product", so we have to build a NEW BigDecimal
+            //? with the sum and return it, and total = ... tells total to point at that new BigDecimal.
+            //? If we just do total.add without total = , it will compile but the BigDecimal that we just built will be
+            //? thrown away and not saved in memory.
+            total = total.add(item.getPrice());
+        }
         return total;
     }
 

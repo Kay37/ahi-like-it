@@ -269,6 +269,7 @@ public class UserInterface {
 
         System.out.println("You've added a " + newPokeBowl.getName()
                 + " to your order, which costs $" + newPokeBowl.getPrice() + ".");
+        System.out.println("Your current total is: $" + order.calculateTotal());
 
     }
 
