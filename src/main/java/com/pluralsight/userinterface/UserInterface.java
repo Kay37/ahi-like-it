@@ -248,7 +248,7 @@ public class UserInterface {
                         boolean wantsExtra =
                                 InputToolbox.promptYesNo("Would you like an extra portion of " + toppingChoice + "?");
 
-                        Topping newTopping = new Topping(userToppingChoice, wantsExtra);
+                        Topping newTopping = new Topping(userSizeChoice, userToppingChoice, wantsExtra);
                         bowlBuilder.addTopping(newTopping);
                         howManyToppingsAdded++;
                     }

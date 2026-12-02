@@ -1,16 +1,20 @@
 package com.pluralsight.models;
 
+import com.pluralsight.models.enums.BowlSize;
 import com.pluralsight.models.enums.ToppingType;
 
 import java.math.BigDecimal;
 
 public class Topping implements Priceable {
 
+    private final BowlSize bowlSize;
+
     private final ToppingType toppingType;
 
     private final boolean hasExtra;
 
-    public Topping(ToppingType toppingType, boolean hasExtra) {
+    public Topping(BowlSize bowlSize, ToppingType toppingType, boolean hasExtra) {
+        this.bowlSize = bowlSize;
         this.toppingType = toppingType;
         this.hasExtra = hasExtra;
     }
@@ -27,9 +31,9 @@ public class Topping implements Priceable {
     public BigDecimal getPrice() {
         BigDecimal price = BigDecimal.ZERO;
 
-        price = price.add(toppingType.getBasePrice());
+        price = price.add(toppingType.getCategory().getPriceForSize(bowlSize));
         if (hasExtra) {
-            price = price.add(toppingType.getCategory().getExtraCost());
+            price = price.add(toppingType.getCategory().getExtraPriceForSize(bowlSize));
         }
         return price;
     }
