@@ -357,7 +357,7 @@ public class UserInterface {
 
     public void processCheckoutRequest() {
 
-        if (order.getItems().isEmpty()) {
+        if (!order.isValid()) {
             System.out.println("There are no items in your order! You have to have at least one item to checkout.");
             return;
         }
