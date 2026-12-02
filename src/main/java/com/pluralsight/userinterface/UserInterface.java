@@ -190,26 +190,39 @@ public class UserInterface {
                     Arrays.stream(ToppingType.values())
                             .filter(toppingType -> toppingType.getCategory().equals(category))
                             .toArray(ToppingType[]::new);
-            String[] categoryToppingNames = new String[categoryToppings.length];
+
+            String[] categoryToppingNames = new String[categoryToppings.length + 1];
+            categoryToppingNames[categoryToppingNames.length - 1] = "Done";
+
             for (int i = 0; i < categoryToppings.length; i++) {
                 categoryToppingNames[i] = categoryToppings[i].getDisplayName();
             }
-            String toppingChoice =
-                    InputToolbox.promptOptions("\nWhat topping would you like to add? Choose from "
-                            + category.getDisplayName() + ":", categoryToppingNames);
 
-            ToppingType userToppingChoice =
-                    Arrays.stream(categoryToppings)
-                            .filter(toppingType -> toppingType.getDisplayName().equals(toppingChoice))
-                            .findFirst()
-                            .orElseThrow();
+            boolean addToppingLoop = true;
 
-            boolean wantsExtra =
-                    InputToolbox.promptYesNo("Would you like an extra portion of " + toppingChoice + "?");
+            do {
 
-            Topping newTopping = new Topping(userToppingChoice, wantsExtra);
+                String toppingChoice =
+                        InputToolbox.promptOptions("\nWhat topping would you like to add? Choose from "
+                                + category.getDisplayName() + ":", categoryToppingNames);
 
-            bowlBuilder.addTopping(newTopping);
+                if (toppingChoice.equalsIgnoreCase("Done")) {
+                    addToppingLoop = false;
+                } else {
+                    ToppingType userToppingChoice =
+                            Arrays.stream(categoryToppings)
+                                    .filter(toppingType -> toppingType.getDisplayName().equals(toppingChoice))
+                                    .findFirst()
+                                    .orElseThrow();
+
+                    boolean wantsExtra =
+                            InputToolbox.promptYesNo("Would you like an extra portion of " + toppingChoice + "?");
+
+                    Topping newTopping = new Topping(userToppingChoice, wantsExtra);
+
+                    bowlBuilder.addTopping(newTopping);
+                }
+            } while (addToppingLoop);
         }
 
         boolean lava =
