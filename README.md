@@ -141,3 +141,44 @@ Total: $35.65
 ```
 
 The Big Makuahine bowl's price shows the size-based pricing: $16.00 for the bowl, $3.00 + $1.50 for Ahi with extra, $3.00 for Salmon, and $2.25 + $0.90 for Avocado with extra. Regular toppings, sauces and Make It Lava are included.
+
+## Project structure
+
+```
+ahi-like-it
+├── diagrams/
+│   └── class-diagram.png
+├── pom.xml
+├── README.md
+└── src/main/java/com/pluralsight
+    ├── AhiLikeItApp.java
+    ├── models/
+    │   ├── Priceable.java
+    │   ├── MenuItem.java
+    │   ├── PokeBowl.java
+    │   ├── PokeBowlBuilder.java
+    │   ├── Topping.java
+    │   ├── Drink.java
+    │   ├── SpamMusubi.java
+    │   ├── Order.java
+    │   └── enums/
+    │       ├── BowlSize.java, Base.java, Category.java, ToppingType.java
+    │       └── DrinkSize.java, DrinkType.java, DrinkFlavor.java, MusubiType.java
+    ├── userinterface/
+    │   └── UserInterface.java
+    └── utility/
+        ├── InputToolbox.java
+        └── ReceiptWriter.java
+```
+
+- **`com.pluralsight`**: home of the main class, `AhiLikeItApp`. All it does is create a `UserInterface` object and call `display()` on it to start the app.
+- **`models`**: the real things in the shop.
+  - `Priceable` is an interface for anything in the shop that has a price.
+  - `MenuItem` is the abstract parent class of `PokeBowl`, `Drink` and `SpamMusubi`, the things a customer can order.
+  - `PokeBowlBuilder` builds a Poke Bowl one step at a time.
+  - `Topping` has a price but isn't a menu item, since it can't be ordered on its own.
+  - `Order` holds the customer's menu items and calculates the total.
+- **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
+- **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
+- **`utility`**: helpers that keep the rest of the code simple. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
+- **`diagrams`**: the class diagram, the big picture of how every class connects. It shows is-a (inheritance) and has-a relationships, and each class's fields and methods.
