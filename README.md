@@ -182,3 +182,12 @@ ahi-like-it
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
 - **`utility`**: helpers that keep the rest of the code simple. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
 - **`diagrams`**: the class diagram, the big picture of how every class connects. It shows is-a (inheritance) and has-a relationships, and each class's fields and methods.
+
+## Future improvements
+
+- **Signature bowls:** ready-made bowls, like an Ahi Classic, that customers can order as is or change ("this bowl, but no green onion").
+- **Edit the order:** remove a single item from the order, instead of only being able to cancel the whole order.
+- **Cleaner `UserInterface`:** break the screens into smaller helper methods, especially the repeated "list the options, ask, find the match" steps in each menu.
+- **Unit tests:** automatic tests for prices, extras, order totals and the order rule, so the math is always proven right without running the app by hand.
+- **A nicer look and feel:** colors for headings and warnings, and maybe pictures and sounds in a future graphical version.
+- 
