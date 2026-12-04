@@ -56,9 +56,9 @@ public class PokeBowlBuilder {
         } else {
             switch (signatureBowl) {
                 case ONO_GRINDZ -> { return new OnoGrindz(bowlSize, bowlBase, toppings, lava); }
-                case AHI_LOVER -> { return new PokeBowl(bowlSize, bowlBase, toppings, lava); } //TODO: Build AhiLover
-                case HAOLE -> {return new PokeBowl(bowlSize, bowlBase, toppings, lava); } //TODO: Build Haole
-                case KILAUEA -> { return new PokeBowl(bowlSize, bowlBase, toppings, lava); } //TODO: Build Kilauea
+                case AHI_LOVER -> { return new AhiLover(bowlSize, bowlBase, toppings, lava); }
+                case HAOLE -> { return new Haole(bowlSize, bowlBase, toppings, lava); }
+                case KILAUEA -> { return new Kilauea(bowlSize, bowlBase, toppings, lava); }
             }
             throw new IllegalStateException("You must choose a valid signature bowl.");
         }
