@@ -190,6 +190,7 @@ ahi-like-it
     ├── userinterface/
     │   └── UserInterface.java
     └── utility/
+        ├── AsciiArt.java
         ├── InputToolbox.java
         └── ReceiptWriter.java
 ```
@@ -204,7 +205,7 @@ ahi-like-it
   - `Order` holds the customer's menu items and calculates the total.
 - **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, signature bowls, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
-- **`utility`**: helpers that keep the rest of the code simple. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
+- **`utility`**: helpers that keep the rest of the code simple. `AsciiArt` holds the volcano banner shown when the app starts. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
 - **`diagrams`**: two views of how the classes connect (shown in [Diagrams](#diagrams) below).
 
 ## Diagrams

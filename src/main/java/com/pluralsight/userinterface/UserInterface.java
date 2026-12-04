@@ -2,6 +2,8 @@ package com.pluralsight.userinterface;
 
 import com.pluralsight.models.*;
 import com.pluralsight.models.enums.*;
+import com.pluralsight.utility.AsciiArt;
+import com.pluralsight.utility.CrayonBox;
 import com.pluralsight.utility.InputToolbox;
 import com.pluralsight.utility.ReceiptWriter;
 
@@ -41,7 +43,8 @@ public class UserInterface {
     //! This got removed and replaced with init, which I can call within display()
     //! which fixes my jimmy-rigged way of getting the right timing / order.
     public void init() {
-        System.out.println("\nWelcome to Ahi Like It!");
+        System.out.println(AsciiArt.BANNER_SMALL);
+        System.out.println(CrayonBox.BOLD + CrayonBox.CYAN + "\nWelcome to Ahi Like It!" + CrayonBox.RESET);
     }
 
     // Method containing what the homeScreen is and does.
@@ -52,7 +55,7 @@ public class UserInterface {
 
         //! Loop the homeScreen
         while (homeScreenRunning) {
-            System.out.print("Please choose one of the following options: \n");
+            System.out.print(CrayonBox.CYAN + "Please choose one of the following options: \n" + CrayonBox.RESET);
             System.out.println("\n 1) New Order \n 0) Exit");
             //! Asking the user what their choice is and storing it in an int
             int homeScreenChoice = InputToolbox.promptInt("\nChoice: ", 0, 1);
@@ -63,7 +66,7 @@ public class UserInterface {
                     processNewOrderRequest();
                     break;
                 case 0:
-                    System.out.print(goodbyeMessage);
+                    System.out.print(CrayonBox.GREEN + goodbyeMessage + CrayonBox.RESET);
                     homeScreenRunning = false;
                     break;
             }
@@ -79,13 +82,13 @@ public class UserInterface {
         while (order != null) {
 
             if (order.isValid()) {
-                System.out.println("\nYour order: \n");
+                System.out.println(CrayonBox.CYAN + "\nYour order: \n" + CrayonBox.RESET);
                 printOrderItems();
-                System.out.println("---".repeat(12));
+                System.out.println(CrayonBox.CYAN + "---".repeat(12) + CrayonBox.RESET);
             } else {
                 System.out.println("Your order is currently empty.");
             }
-            System.out.print("\nPlease choose one of the following options: \n");
+            System.out.print(CrayonBox.CYAN + "\nPlease choose one of the following options: \n" + CrayonBox.RESET);
 
             System.out.println("\n 1) Build a Custom Poke Bowl \n 2) Add a Signature Poke Bowl \n 3) Add Drink \n 4) Add Spam Musubi \n 5) Checkout \n 0) Cancel Order");
             int orderScreenChoice = InputToolbox.promptInt("\nChoice: ", 0, 5);
@@ -106,7 +109,7 @@ public class UserInterface {
                     processCheckoutRequest();
                     break;
                 case 0:
-                    System.out.println("\nCancelling order and returning to home screen.");
+                    System.out.println(CrayonBox.RED + "\nCancelling order and returning to home screen." + CrayonBox.RESET);
                     order = null;
                     break;
             }
@@ -129,7 +132,7 @@ public class UserInterface {
         //? chain calls - bowlBuilder.bowlSize().bowlBase() is possible because it gets returned after every call.
         bowlBuilder.bowlSize(userSizeChoice);
 
-        System.out.println("\nGreat choice!\n");
+        System.out.println(CrayonBox.GREEN + "\nGreat choice!\n" + CrayonBox.RESET);
 
 
         //? Then, we call the Builder to save the user's base choice as the Base for this bowl. Then, the Builder
@@ -195,8 +198,8 @@ public class UserInterface {
                 } while (addToppingLoop);
             }
             if (howManyToppingsAdded == 0) {
-                System.out.println("\nUh oh! As per Ahi Like It policy, a Poke Bowl must contain at least one topping!" +
-                        " Please add a topping to continue building");
+                System.out.println(CrayonBox.RED + "\nUh oh! As per Ahi Like It policy, a Poke Bowl must contain at least one topping!" +
+                        " Please add a topping to continue building" + CrayonBox.RESET);
             }
         } while (howManyToppingsAdded == 0);
 
@@ -210,9 +213,9 @@ public class UserInterface {
 
         order.addItem(newPokeBowl);
 
-        System.out.println("You've added a " + newPokeBowl.getName()
-                + " to your order, which costs $" + newPokeBowl.getPrice() + ".");
-        System.out.println("Your current total is: $" + order.calculateTotal());
+        System.out.println(CrayonBox.GREEN + "You've added a " + newPokeBowl.getName()
+                + " to your order, which costs $" + newPokeBowl.getPrice() + "." + CrayonBox.RESET);
+        System.out.println(CrayonBox.YELLOW + "Your current total is: $" + order.calculateTotal() + CrayonBox.RESET);
 
     }
 
@@ -285,13 +288,13 @@ public class UserInterface {
         PokeBowl newSignatureBowl = signatureBowlBuilder.build();
         order.addItem(newSignatureBowl);
         if (signatureBowlUserChoice == SignatureBowl.ONO_GRINDZ || signatureBowlUserChoice == SignatureBowl.AHI_LOVER) {
-            System.out.println("You've added an " + newSignatureBowl.getName() + " to your order, which costs $" +
-                    newSignatureBowl.getPrice() + ".");
+            System.out.println(CrayonBox.GREEN + "You've added an " + newSignatureBowl.getName() + " to your order, which costs $" +
+                    newSignatureBowl.getPrice() + "." + CrayonBox.RESET);
         } else {
-            System.out.println("You've added a " + newSignatureBowl.getName() + " to your order, which costs $" +
-                    newSignatureBowl.getPrice() + ".");
+            System.out.println(CrayonBox.GREEN + "You've added a " + newSignatureBowl.getName() + " to your order, which costs $" +
+                    newSignatureBowl.getPrice() + "." + CrayonBox.RESET);
         }
-        System.out.println("Your current total is: $" + order.calculateTotal());
+        System.out.println(CrayonBox.YELLOW + "Your current total is: $" + order.calculateTotal() + CrayonBox.RESET);
     }
 
     //! A method to add a drink to the order, if requested by the user
@@ -349,8 +352,8 @@ public class UserInterface {
             newDrink = new Drink(userDrinkSizeChoice, userDrinkTypeChoice);
         }
         order.addItem(newDrink);
-        System.out.println("You've added a " + newDrink.getName() + " to your order for $" + newDrink.getPrice());
-        System.out.println("Your current total is: $" + order.calculateTotal());
+        System.out.println(CrayonBox.GREEN + "You've added a " + newDrink.getName() + " to your order for $" + newDrink.getPrice() + CrayonBox.RESET);
+        System.out.println(CrayonBox.YELLOW + "Your current total is: $" + order.calculateTotal() + CrayonBox.RESET);
     }
 
     public void processAddSpamMusubiRequest() {
@@ -373,41 +376,41 @@ public class UserInterface {
         SpamMusubi newSpamMusubi = new SpamMusubi(userMusubiTypeChoice);
         order.addItem(newSpamMusubi);
         if (userMusubiTypeChoice == MusubiType.EGG) {
-            System.out.println("You've added an " + newSpamMusubi.getName() +
-                    " to your order for $" + newSpamMusubi.getPrice());
+            System.out.println(CrayonBox.GREEN + "You've added an " + newSpamMusubi.getName() +
+                    " to your order for $" + newSpamMusubi.getPrice() + CrayonBox.RESET);
         } else {
-            System.out.println("You've added a " + newSpamMusubi.getName() +
-                    " to your order for $" + newSpamMusubi.getPrice());
+            System.out.println(CrayonBox.GREEN + "You've added a " + newSpamMusubi.getName() +
+                    " to your order for $" + newSpamMusubi.getPrice() + CrayonBox.RESET);
         }
-        System.out.println("Your current total is: $" + order.calculateTotal());
+        System.out.println(CrayonBox.YELLOW + "Your current total is: $" + order.calculateTotal() + CrayonBox.RESET);
 
     }
 
     public void processCheckoutRequest() {
 
         if (!order.isValid()) {
-            System.out.println("There are no items in your order! You have to have at least one item to checkout.");
+            System.out.println(CrayonBox.RED + "There are no items in your order! You have to have at least one item to checkout." + CrayonBox.RESET);
             return;
         }
 
-        System.out.println("\nYour order: \n");
+        System.out.println(CrayonBox.CYAN + "\nYour order: \n" + CrayonBox.RESET);
         printOrderItems();
-        System.out.println("---".repeat(10));
-        System.out.println("Your total is: $" + order.calculateTotal());
+        System.out.println(CrayonBox.CYAN + "---".repeat(10) + CrayonBox.RESET);
+        System.out.println(CrayonBox.BOLD + CrayonBox.YELLOW + "Your total is: $" + order.calculateTotal() + CrayonBox.RESET);
 
-        System.out.println("Please choose one of the options below: ");
+        System.out.println(CrayonBox.CYAN + "Please choose one of the options below: " + CrayonBox.RESET);
         System.out.println("\n1) Confirm Order\n0) Cancel Order");
         int checkoutChoice = InputToolbox.promptInt("\nChoice: \n", 0, 1);
 
         switch (checkoutChoice) {
             case 1:
-                System.out.println("Order confirmed! Thank you for eating at Ahi Like It!\n");
+                System.out.println(CrayonBox.GREEN + "Order confirmed! Thank you for eating at Ahi Like It!\n" + CrayonBox.RESET);
                 order.confirm();
                 ReceiptWriter.saveReceipt(order);
                 order = null;
                 break;
             case 0:
-                System.out.println("Order cancelled! Thank you for eating at Ahi Like It!\n");
+                System.out.println(CrayonBox.RED + "Order cancelled! Thank you for eating at Ahi Like It!\n" + CrayonBox.RESET);
                 order = null;
                 break;
         }
@@ -524,14 +527,14 @@ public class UserInterface {
 
         do {
             List<Topping> currentToppings = bowlBuilder.getToppings();
-            String[] currentToppingNames =  new String[currentToppings.size() + 1];
-            currentToppingNames[currentToppingNames.length- 1] = "Done";
+            String[] currentToppingNames = new String[currentToppings.size() + 1];
+            currentToppingNames[currentToppingNames.length - 1] = "Done";
             for (int i = 0; i < currentToppings.size(); i++) {
                 currentToppingNames[i] = currentToppings.get(i).getToppingType().getDisplayName();
             }
 
             if (currentToppings.size() == 1) {
-                System.out.println("A Poke Bowl must have at least one topping. We can't remove any more! Sorry! ");
+                System.out.println(CrayonBox.RED + "A Poke Bowl must have at least one topping. We can't remove any more! Sorry! " + CrayonBox.RESET);
                 return;
             }
 
@@ -547,7 +550,7 @@ public class UserInterface {
                                 .findFirst()
                                 .orElseThrow();
                 bowlBuilder.removeTopping(toppingToRemove.getToppingType());
-                System.out.println("Removed Topping: " + removeToppingUserChoice + ".");
+                System.out.println(CrayonBox.GREEN + "Removed Topping: " + removeToppingUserChoice + "." + CrayonBox.RESET);
             }
 
         } while (removeToppingLoop);
