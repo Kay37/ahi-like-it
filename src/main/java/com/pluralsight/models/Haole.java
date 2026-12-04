@@ -13,6 +13,6 @@ public class Haole extends PokeBowl {
                     ToppingType.SHOYU, ToppingType.AVOCADO, ToppingType.MACADAMIA_CRUNCH);
 
     public Haole(BowlSize bowlSize, Base bowlBase, List<Topping> toppings, boolean lava) {
-        super("Haole", bowlSize, bowlBase, toppings, lava);
+        super(bowlSize.getDisplayName() +  " Haole", bowlSize, bowlBase, toppings, lava);
     }
 }

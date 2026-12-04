@@ -59,6 +59,7 @@ Ahi Like It (a pun on "I like it") is a Hawaiian poke bowl shop, and this is its
 - **Polymorphism:** the order total and the item descriptions loop over every item and let each one answer for itself (`getPrice()`, `getDescription()`).
 - **Builder pattern:** Poke Bowls are built step by step with a `PokeBowlBuilder`, which refuses to build a bowl without a size, base or topping.
 - **Immutable Poke Bowls:** once built, a bowl can't be changed.
+- **14 JUnit 5 unit tests** check topping prices by size, extras, bowl totals, Make It Lava, the builder's rules, removing toppings, immutability and order totals.
 - **Inheritance:** each signature bowl is its own class that extends `PokeBowl`. It passes its own name up with `super(...)` and keeps its recipe in a `static final` list, so all four share `PokeBowl`'s pricing and description code.
 
 ## Menu and prices
@@ -132,6 +133,9 @@ Topping prices follow the brief's price table. The bowl, drink and musubi prices
 3. If IntelliJ asks for a JDK, choose Java 17 (**File → Project Structure → SDK**).
 4. Open `src/main/java/com/pluralsight/AhiLikeItApp.java` and click the green ▶ Run button next to `main`.
 5. The app runs in IntelliJ's Run window. Type your answers there.
+
+### Run the tests
+Right-click the `src/test/java` folder in IntelliJ and choose **Run 'All Tests'**. All 14 should pass with green checks.
 
 ### Where to find receipts
 After you confirm an order at checkout, its receipt is saved in the `receipts/` folder in the project's main folder, next to `pom.xml`. The folder is created the first time you confirm an order.
@@ -221,28 +225,34 @@ ahi-like-it
 ├── README.md
 ├── screenshots/
 │   └── (pictures of each screen)
-└── src/main/java/com/pluralsight
-    ├── AhiLikeItApp.java
-    ├── models/
-    │   ├── Priceable.java
-    │   ├── MenuItem.java
-    │   ├── PokeBowl.java
-    │   ├── OnoGrindz.java, AhiLover.java, Haole.java, Kilauea.java
-    │   ├── PokeBowlBuilder.java
-    │   ├── Topping.java
-    │   ├── Drink.java
-    │   ├── SpamMusubi.java
-    │   ├── Order.java
-    │   └── enums/
-    │       ├── BowlSize.java, Base.java, Category.java, ToppingType.java
-    │       ├── DrinkSize.java, DrinkType.java, DrinkFlavor.java, MusubiType.java
-    │       └── SignatureBowl.java
-    ├── userinterface/
-    │   └── UserInterface.java
-    └── utility/
-        ├── AsciiArt.java
-        ├── InputToolbox.java
-        └── ReceiptWriter.java
+├── src/main/java/com/pluralsight
+│   ├── AhiLikeItApp.java
+│   ├── models/
+│   │   ├── Priceable.java
+│   │   ├── MenuItem.java
+│   │   ├── PokeBowl.java
+│   │   ├── OnoGrindz.java, AhiLover.java, Haole.java, Kilauea.java
+│   │   ├── PokeBowlBuilder.java
+│   │   ├── Topping.java
+│   │   ├── Drink.java
+│   │   ├── SpamMusubi.java
+│   │   ├── Order.java
+│   │   └── enums/
+│   │       ├── BowlSize.java, Base.java, Category.java, ToppingType.java
+│   │       ├── DrinkSize.java, DrinkType.java, DrinkFlavor.java, MusubiType.java
+│   │       └── SignatureBowl.java
+│   ├── userinterface/
+│   │   └── UserInterface.java
+│   └── utility/
+│       ├── AsciiArt.java
+│       ├── CrayonBox.java
+│       ├── InputToolbox.java
+│       └── ReceiptWriter.java
+└── src/test/java/com/pluralsight/models
+    ├── ToppingTest.java
+    ├── PokeBowlTest.java
+    ├── PokeBowlBuilderTest.java
+    └── OrderTest.java
 ```
 
 - **`com.pluralsight`**: home of the main class, `AhiLikeItApp`. All it does is create a `UserInterface` object and call `display()` on it to start the app.
@@ -255,7 +265,8 @@ ahi-like-it
   - `Order` holds the customer's menu items and calculates the total.
 - **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, signature bowls, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
-- **`utility`**: helpers that keep the rest of the code simple. `AsciiArt` holds the volcano banner shown when the app starts. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
+- **`utility`**: helpers that keep the rest of the code simple. `AsciiArt` holds the volcano banner shown when the app starts. `CrayonBox` holds the color codes for headings, totals, warnings and success messages. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
+- **`src/test/java`**: the JUnit 5 unit tests, one test class per model they check.
 - **`diagrams`**: two views of how the classes connect (shown in [Diagrams](#diagrams) below).
 - **`screenshots`**: pictures of each screen, shown in [Screenshots](#screenshots).
 
@@ -273,12 +284,48 @@ A guided tour of how the classes work together, color-coded with a key. Best for
 
 ![Demo Day map showing how the classes work together](diagrams/demo-day-map.png)
 
+## Interesting code
+
+`build()` is a method in `PokeBowlBuilder` that takes the customer's choices for their poke bowl, which we recorded one by one, and builds an immutable `PokeBowl` from them.
+
+```java
+public PokeBowl build() {
+    if (bowlSize == null) {
+        throw new IllegalStateException("The bowl size must be chosen.");
+    }
+    if (bowlBase == null) {
+        throw new IllegalStateException("The bowl base must be chosen.");
+    }
+    if (toppings.isEmpty()) {
+        throw new IllegalStateException("A poke bowl must have at least one topping.");
+    }
+
+    if (signatureBowl == null) {
+        return new PokeBowl(bowlSize, bowlBase, toppings, lava);
+    } else {
+        switch (signatureBowl) {
+            case ONO_GRINDZ -> { return new OnoGrindz(bowlSize, bowlBase, toppings, lava); }
+            case AHI_LOVER -> { return new AhiLover(bowlSize, bowlBase, toppings, lava); }
+            case HAOLE -> { return new Haole(bowlSize, bowlBase, toppings, lava); }
+            case KILAUEA -> { return new Kilauea(bowlSize, bowlBase, toppings, lava); }
+        }
+        throw new IllegalStateException("You must choose a valid signature bowl.");
+    }
+}
+```
+
+- **Guard clauses come first:** if the size, the base or the toppings are missing, `build()` throws an `IllegalStateException` instead of making a broken bowl. Every Ahi Like It bowl needs at least one topping.
+- **Custom or signature:** if `signatureBowl` is `null`, the customer built their own bowl, so it returns a plain `PokeBowl`. Otherwise a `switch` on the `SignatureBowl` enum picks the right subclass, and each one passes its name and size up with `super(...)`, so the receipt says "Regular Ono Grindz".
+- **The result can't change:** every `PokeBowl` field is `private final`, there are no setters, and the constructor stores a `List.copyOf` the toppings. Once the bowl is built, it stays the way the customer ordered it.
+- **Why it matters:** whichever bowl comes out, the rest of the app (the order total, checkout and the receipt) just sees a `PokeBowl` and calls `getPrice()` and `getDescription()`. That's polymorphism.
+
 ## Future improvements
 
 - **Edit the order:** remove a single item from the order, instead of only being able to cancel the whole order.
 - **Cleaner `UserInterface`:** break the screens into smaller helper methods, especially the repeated "list the options, ask, find the match" steps in each menu.
-- **Unit tests:** automatic tests for prices, extras, order totals and the order rule, so the math is always proven right without running the app by hand.
-- **A nicer look and feel:** colors for headings and warnings, and maybe pictures and sounds in a future graphical version.
+- **More unit tests:** cover drinks, Spam musubi and the signature bowls too.
+- **Safer order list:** `Order.getItems()` returns the real list, so other code could change an order without `addItem()`. Returning `List.copyOf(items)` would fix it, the same way `PokeBowl` protects its toppings.
+- **Unique receipt names:** two orders confirmed in the same second get the same file name, so the second overwrites the first. Adding milliseconds to the name would fix it.
 
 ## How I used AI
 
