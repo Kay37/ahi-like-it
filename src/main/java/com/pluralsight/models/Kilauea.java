@@ -13,7 +13,7 @@ public class Kilauea extends PokeBowl {
                     ToppingType.SPICY_MAYO, ToppingType.CRAB_SALAD);
 
     public Kilauea(BowlSize bowlSize, Base bowlBase, List<Topping> toppings, boolean lava) {
-        super("Kilauea", bowlSize, bowlBase, toppings, lava);
+        super(bowlSize.getDisplayName() +  " Kilauea", bowlSize, bowlBase, toppings, lava);
     }
 
 }

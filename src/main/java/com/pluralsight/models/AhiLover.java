@@ -13,6 +13,6 @@ public class AhiLover extends PokeBowl {
                     ToppingType.PONZU, ToppingType.CRAB_SALAD, ToppingType.AVOCADO, ToppingType.ROASTED_NORI);
 
     public AhiLover(BowlSize bowlSize, Base bowlBase, List<Topping> toppings, boolean lava) {
-        super("Ahi Lover", bowlSize, bowlBase, toppings, lava);
+        super(bowlSize.getDisplayName() +  " Ahi Lover", bowlSize, bowlBase, toppings, lava);
     }
 }
