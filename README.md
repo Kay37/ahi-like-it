@@ -205,9 +205,21 @@ ahi-like-it
 - **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, signature bowls, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
 - **`utility`**: helpers that keep the rest of the code simple. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
-- **`diagrams`**: two views of how the classes connect.
-  - `class-diagram.png`: the standard UML class diagram, showing every field, and every method with its parameters and return type. Best for programmers who want every detail. I kept it in sync with the code using a drift log, so it matches the final code.
-  - `demo-day-map.png`: a guided tour map of how the classes work together, color-coded with a key. Best for an audience watching a demo, or anyone who does not know Java.
+- **`diagrams`**: two views of how the classes connect (shown in [Diagrams](#diagrams) below).
+
+## Diagrams
+
+### Standard UML class diagram
+
+Every field, and every method with its parameters and return type. Best for programmers who want every detail. I kept it in sync with the code using a drift log, so it matches the final code.
+
+![Standard UML class diagram](diagrams/class-diagram.png)
+
+### Demo Day map
+
+A guided tour of how the classes work together, color-coded with a key. Best for an audience watching a demo, or anyone who does not know Java.
+
+![Demo Day map showing how the classes work together](diagrams/demo-day-map.png)
 
 ## Future improvements
 
