@@ -147,7 +147,8 @@ The Big Makuahine bowl's price shows the size-based pricing: $16.00 for the bowl
 ```
 ahi-like-it
 ├── diagrams/
-│   └── class-diagram.png
+│   ├── class-diagram.png
+│   └── demo-day-map.png
 ├── pom.xml
 ├── README.md
 └── src/main/java/com/pluralsight
@@ -181,7 +182,9 @@ ahi-like-it
 - **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
 - **`utility`**: helpers that keep the rest of the code simple. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
-- **`diagrams`**: the class diagram, the big picture of how every class connects. It shows is-a (inheritance) and has-a relationships, and each class's fields and methods.
+- **`diagrams`**: two views of how the classes connect.
+  - `class-diagram.png`: the standard UML class diagram, showing every field, and every method with its parameters and return type. Best for programmers who want every detail. I kept it in sync with the code using a drift log, so it matches the final code.
+  - `demo-day-map.png`: a guided tour map of how the classes work together, color-coded with a key. Best for an audience watching a demo, or anyone who does not know Java.
 
 ## Future improvements
 
