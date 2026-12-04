@@ -3,6 +3,7 @@ package com.pluralsight.models;
 import com.pluralsight.models.enums.Base;
 import com.pluralsight.models.enums.BowlSize;
 import com.pluralsight.models.enums.SignatureBowl;
+import com.pluralsight.models.enums.ToppingType;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,6 +28,11 @@ public class PokeBowlBuilder {
 
     public PokeBowlBuilder addTopping(Topping topping) {
         toppings.add(topping);
+        return this;
+    }
+
+    public PokeBowlBuilder removeTopping(ToppingType toppingToRemove) {
+        toppings.removeIf(topping -> topping.getToppingType() == toppingToRemove );
         return this;
     }
 
