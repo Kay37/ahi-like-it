@@ -13,8 +13,15 @@ public class PokeBowl extends MenuItem {
     private final List<Topping> toppings;
     private final boolean lava;
 
+    //! Step-by-step Poke Bowl constructor! All it does is supply a default PokeBowl name (to fall back on), and then
+    //! we call to the Signature Bowl Constructor for the name and all the fields. This is constructor chaining!
     public PokeBowl(BowlSize size, Base bowlBase, List<Topping> toppings, boolean lava) {
-        super(size.getDisplayName() + " Poke Bowl");
+        this(size.getDisplayName() + " Poke Bowl", size, bowlBase, toppings, lava);
+    }
+
+    //! Signature Bowl Constructor. Subclasses pass their own name here instead of resorting to the default one.
+    public PokeBowl(String name, BowlSize size, Base bowlBase, List<Topping> toppings, boolean lava) {
+        super(name);
         this.size = size;
         this.bowlBase = bowlBase;
         this.toppings = List.copyOf(toppings);
