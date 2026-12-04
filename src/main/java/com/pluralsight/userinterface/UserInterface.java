@@ -6,6 +6,7 @@ import com.pluralsight.utility.InputToolbox;
 import com.pluralsight.utility.ReceiptWriter;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class UserInterface {
 
@@ -86,19 +87,22 @@ public class UserInterface {
             }
             System.out.print("\nPlease choose one of the following options: \n");
 
-            System.out.println("\n 1) Add Poke Bowl \n 2) Add Drink \n 3) Add Spam Musubi \n 4) Checkout \n 0) Cancel Order");
-            int orderScreenChoice = InputToolbox.promptInt("\nChoice: ", 0, 4);
+            System.out.println("\n 1) Build a Custom Poke Bowl \n 2) Add a Signature Poke Bowl \n 3) Add Drink \n 4) Add Spam Musubi \n 5) Checkout \n 0) Cancel Order");
+            int orderScreenChoice = InputToolbox.promptInt("\nChoice: ", 0, 5);
             switch (orderScreenChoice) {
                 case 1:
                     processAddPokeBowlRequest();
                     break;
                 case 2:
-                    processAddDrinkRequest();
+                    processAddSignatureBowlRequest();
                     break;
                 case 3:
-                    processAddSpamMusubiRequest();
+                    processAddDrinkRequest();
                     break;
                 case 4:
+                    processAddSpamMusubiRequest();
+                    break;
+                case 5:
                     processCheckoutRequest();
                     break;
                 case 0:
@@ -117,47 +121,7 @@ public class UserInterface {
         //? choice.
         PokeBowlBuilder bowlBuilder = new PokeBowlBuilder();
 
-        //? This creates an Array containing each value from our BowlSize enum. We call it bowlSizes and set it to
-        //? contain what BowlSize's built in values() method returns. The values() method returns a new array holding
-        //? every constant we created in the enum, in the order we declared them. The Java Compiler writes every
-        //? values() method.
-        BowlSize[] bowlSizes = BowlSize.values();
-        //? Creating a String Array called bowlSizeOptions, and we set the correct size of the Array by passing in
-        //? the length of our bowlSizes Array, as bowlSizes.length holds an int. Before our loop, every index in this
-        //? Array is equal to null.
-        String[] bowlSizeOptions = new String[bowlSizes.length];
-
-        //? for loop - start at 0, loop so long as 'i' is less than how many values are within the bowlSizes Array.
-        for (int i = 0; i < bowlSizes.length; i++) {
-            //? On every pass, set String Array's index (starting at 0) to hold the display name that exists at the same
-            //? index within the enum value Array.
-            bowlSizeOptions[i] = bowlSizes[i].getDisplayName();
-        }
-        //? Prompting the user, using a helper method, for the desired size of their Poke Bowl and providing our
-        //? String Array that we just procured as the list of options. Storing their answer within String sizeChoice.
-        String sizeChoice =
-                InputToolbox.promptOptions("What size of Poke Bowl today? \n", bowlSizeOptions);
-
-
-        //? We need the actual BowlSize value, not just a String. So we turn our bowlSizes Array into a stream, filter
-        //? by grabbing each bowlSize display name, and find the first one that equals the user's answer. If we don't
-        //? find a match, throw an exception.
-
-        // ! BREAKING THIS DOWN FURTHER -
-        // ! Arrays.stream(bowlSizes) is a stream of BowlSize constants.
-        // ! filter() compares EACH constant's display name using the getter we created - BUT it keeps the WHOLE constant
-        // ! not just the display name.
-        // ! findFirst() returns an Optional <BowlSize>. This is just a box - it COULD hold one BowlSize, or nothing.
-        // ! orElseThrow() opens the box. If a BowlSize is in it, I get it. If the box is empty, it throws.
-
-        //! The lambda asks a yes or no - bowlSize -> bowlSize.getDisplayName().equals(sizeChoice) returns true or false
-        //! for each constant. filter then lets through every constant that returned true, and discards the others.
-        //! findFirst() takes the first one that got through and puts it in the Optional box.
-        BowlSize userSizeChoice =
-                Arrays.stream(bowlSizes)
-                        .filter(bowlSize -> bowlSize.getDisplayName().equals(sizeChoice))
-                        .findFirst()
-                        .orElseThrow();
+        BowlSize userSizeChoice = askForBowlSize();
 
         //? Call to our bowlBuilder Object. This method stores the BowlSize, or the size of the bowl, if we hand it to
         //? the method (userSizeChoice). The method then returns the builder object itself to whoever called it - which
@@ -166,35 +130,11 @@ public class UserInterface {
         bowlBuilder.bowlSize(userSizeChoice);
 
         System.out.println("\nGreat choice!\n");
-        //! Creating a String Array that holds our multiple options, so that the promptOptions helper method
-        //! has an Array to loop over and input validate cleanly.
-        Base[] bowlBases = Base.values();
-        String[] baseOptionStrings = new String[bowlBases.length];
-        for (int i = 0; i < bowlBases.length; i++) {
-            baseOptionStrings[i] = bowlBases[i].getDisplayName();
-        }
 
-        //! Storing user's choice of base for the PokeBowl so we can build the order later with this variable.
-        String baseChoice =
-                InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
-
-        //? Our InputToolbox method promptOptions translated the user's typed number into the matching option text
-        //? from the array. We saved that text as a String called baseChoice, and are seeing which Constant from bowlBases
-        //? matches. So we turn bowlBases (our Base[] array) into a Stream with Arrays.stream, filter every
-        //? base value to compare each base value's display name and see if it equals the user's String input (baseChoice)
-        //? if it does, we get the entire Constant back, not just the display name. We don't need to continue filtering
-        //? after we find the first match so it's just findFirst() and see if our box contains a Base or does not and
-        //? orElseThrow() throws if the box is empty.
-
-        Base userBaseChoice =
-                Arrays.stream(bowlBases)
-                        .filter(base -> base.getDisplayName().equals(baseChoice))
-                        .findFirst()
-                        .orElseThrow();
 
         //? Then, we call the Builder to save the user's base choice as the Base for this bowl. Then, the Builder
         //? is returned to the UserInterface class (who called it), which allows calls to be chained.
-        bowlBuilder.bowlBase(userBaseChoice);
+        bowlBuilder.bowlBase(askForBase());
 
         //? This is an int to count how many Topping objects were actually added to our PokeBowl. It will increase
         //? if toppings get added.
@@ -260,6 +200,8 @@ public class UserInterface {
             }
         } while (howManyToppingsAdded == 0);
 
+        askToRemoveTopping(bowlBuilder);
+
         boolean lava =
                 InputToolbox.promptYesNo("Would you like to Make It Lava? (Spicy Mayo seared on top)");
         bowlBuilder.lava(lava);
@@ -272,6 +214,84 @@ public class UserInterface {
                 + " to your order, which costs $" + newPokeBowl.getPrice() + ".");
         System.out.println("Your current total is: $" + order.calculateTotal());
 
+    }
+
+    public void processAddSignatureBowlRequest() {
+
+        SignatureBowl[] signatureBowls = SignatureBowl.values();
+
+        String[] signatureBowlNames = new String[signatureBowls.length + 1];
+
+        signatureBowlNames[signatureBowlNames.length - 1] = "Return to order menu";
+
+        for (int i = 0; i < signatureBowls.length; i++) {
+            signatureBowlNames[i] = signatureBowls[i].getDisplayName();
+        }
+
+        String signatureBowlChoice =
+                InputToolbox.promptOptions("What signature bowl would you like? ", signatureBowlNames);
+        if (signatureBowlChoice.equalsIgnoreCase("Return to order menu")) {
+            return;
+        }
+        SignatureBowl signatureBowlUserChoice =
+                Arrays.stream(signatureBowls)
+                        .filter(signatureBowl -> signatureBowl.getDisplayName().
+                                equalsIgnoreCase(signatureBowlChoice))
+                        .findFirst()
+                        .orElseThrow();
+
+        PokeBowlBuilder signatureBowlBuilder = new PokeBowlBuilder();
+        signatureBowlBuilder.signatureBowl(signatureBowlUserChoice);
+        BowlSize signatureBowlSizeChoice = askForBowlSize();
+        signatureBowlBuilder.bowlSize(signatureBowlSizeChoice);
+        Base signatureBowlBase = askForBase();
+        signatureBowlBuilder.bowlBase(signatureBowlBase);
+
+        List<ToppingType> signatureBowlToppings;
+
+        switch (signatureBowlUserChoice) {
+            case ONO_GRINDZ -> {
+                signatureBowlToppings = OnoGrindz.DEFAULT_TOPPINGS;
+            }
+            case AHI_LOVER -> {
+                signatureBowlToppings = AhiLover.DEFAULT_TOPPINGS;
+            }
+            case HAOLE -> {
+                signatureBowlToppings = Haole.DEFAULT_TOPPINGS;
+            }
+            case KILAUEA -> {
+                signatureBowlToppings = Kilauea.DEFAULT_TOPPINGS;
+            }
+            default -> throw new IllegalStateException("You must choose a valid signature bowl.");
+        }
+
+
+        for (ToppingType toppingType : signatureBowlToppings) {
+            Topping newTopping = new Topping(signatureBowlSizeChoice, toppingType, false);
+            signatureBowlBuilder.addTopping(newTopping);
+        }
+
+        askToRemoveTopping(signatureBowlBuilder);
+
+        boolean lava;
+        if (signatureBowlUserChoice == SignatureBowl.KILAUEA) {
+            lava =
+                    InputToolbox.promptYesNo("Kilauea comes with Make It Lava. Keep it? ");
+        } else {
+            lava =
+                    InputToolbox.promptYesNo("Would you like to Make It Lava? (Spicy Mayo seared on top)");
+        }
+        signatureBowlBuilder.lava(lava);
+        PokeBowl newSignatureBowl = signatureBowlBuilder.build();
+        order.addItem(newSignatureBowl);
+        if (signatureBowlUserChoice == SignatureBowl.ONO_GRINDZ || signatureBowlUserChoice == SignatureBowl.AHI_LOVER) {
+            System.out.println("You've added an " + newSignatureBowl.getName() + " to your order, which costs $" +
+                    newSignatureBowl.getPrice() + ".");
+        } else {
+            System.out.println("You've added a " + newSignatureBowl.getName() + " to your order, which costs $" +
+                    newSignatureBowl.getPrice() + ".");
+        }
+        System.out.println("Your current total is: $" + order.calculateTotal());
     }
 
     //! A method to add a drink to the order, if requested by the user
@@ -414,6 +434,124 @@ public class UserInterface {
             System.out.println(itemCount + ") $" + item.getPrice() + " " + item.getDescription());
             itemCount++;
         }
+    }
+
+    private BowlSize askForBowlSize() {
+
+        //? This creates an Array containing each value from our BowlSize enum. We call it bowlSizes and set it to
+        //? contain what BowlSize's built in values() method returns. The values() method returns a new array holding
+        //? every constant we created in the enum, in the order we declared them. The Java Compiler writes every
+        //? values() method.
+        BowlSize[] bowlSizes = BowlSize.values();
+        //? Creating a String Array called bowlSizeOptions, and we set the correct size of the Array by passing in
+        //? the length of our bowlSizes Array, as bowlSizes.length holds an int. Before our loop, every index in this
+        //? Array is equal to null.
+        String[] bowlSizeOptions = new String[bowlSizes.length];
+
+        //? for loop - start at 0, loop so long as 'i' is less than how many values are within the bowlSizes Array.
+        for (int i = 0; i < bowlSizes.length; i++) {
+            //? On every pass, set String Array's index (starting at 0) to hold the display name that exists at the same
+            //? index within the enum value Array.
+            bowlSizeOptions[i] = bowlSizes[i].getDisplayName();
+        }
+        //? Prompting the user, using a helper method, for the desired size of their Poke Bowl and providing our
+        //? String Array that we just procured as the list of options. Storing their answer within String sizeChoice.
+        String sizeChoice =
+                InputToolbox.promptOptions("What size of Poke Bowl today? \n", bowlSizeOptions);
+
+
+        //? We need the actual BowlSize value, not just a String. So we turn our bowlSizes Array into a stream, filter
+        //? by grabbing each bowlSize display name, and find the first one that equals the user's answer. If we don't
+        //? find a match, throw an exception.
+
+        // ! BREAKING THIS DOWN FURTHER -
+        // ! Arrays.stream(bowlSizes) is a stream of BowlSize constants.
+        // ! filter() compares EACH constant's display name using the getter we created - BUT it keeps the WHOLE constant
+        // ! not just the display name.
+        // ! findFirst() returns an Optional <BowlSize>. This is just a box - it COULD hold one BowlSize, or nothing.
+        // ! orElseThrow() opens the box. If a BowlSize is in it, I get it. If the box is empty, it throws.
+
+        //! The lambda asks a yes or no - bowlSize -> bowlSize.getDisplayName().equals(sizeChoice) returns true or false
+        //! for each constant. filter then lets through every constant that returned true, and discards the others.
+        //! findFirst() takes the first one that got through and puts it in the Optional box.
+        BowlSize userSizeChoice =
+                Arrays.stream(bowlSizes)
+                        .filter(bowlSize -> bowlSize.getDisplayName().equals(sizeChoice))
+                        .findFirst()
+                        .orElseThrow();
+        return userSizeChoice;
+    }
+
+    private Base askForBase() {
+
+        //! Creating a String Array that holds our multiple options, so that the promptOptions helper method
+        //! has an Array to loop over and input validate cleanly.
+        Base[] bowlBases = Base.values();
+        String[] baseOptionStrings = new String[bowlBases.length];
+        for (int i = 0; i < bowlBases.length; i++) {
+            baseOptionStrings[i] = bowlBases[i].getDisplayName();
+        }
+
+        //! Storing user's choice of base for the PokeBowl so we can build the order later with this variable.
+        String baseChoice =
+                InputToolbox.promptOptions("What type of base for your Poke Bowl? \n", baseOptionStrings);
+
+        //? Our InputToolbox method promptOptions translated the user's typed number into the matching option text
+        //? from the array. We saved that text as a String called baseChoice, and are seeing which Constant from bowlBases
+        //? matches. So we turn bowlBases (our Base[] array) into a Stream with Arrays.stream, filter every
+        //? base value to compare each base value's display name and see if it equals the user's String input (baseChoice)
+        //? if it does, we get the entire Constant back, not just the display name. We don't need to continue filtering
+        //? after we find the first match so it's just findFirst() and see if our box contains a Base or does not and
+        //? orElseThrow() throws if the box is empty.
+
+        Base userBaseChoice =
+                Arrays.stream(bowlBases)
+                        .filter(base -> base.getDisplayName().equals(baseChoice))
+                        .findFirst()
+                        .orElseThrow();
+        return userBaseChoice;
+    }
+
+    private void askToRemoveTopping(PokeBowlBuilder bowlBuilder) {
+        boolean removeTopping =
+                InputToolbox.promptYesNo("Would you like to remove a topping?");
+
+        if (!removeTopping) {
+            return;
+        }
+
+        boolean removeToppingLoop = true;
+
+        do {
+            List<Topping> currentToppings = bowlBuilder.getToppings();
+            String[] currentToppingNames =  new String[currentToppings.size() + 1];
+            currentToppingNames[currentToppingNames.length- 1] = "Done";
+            for (int i = 0; i < currentToppings.size(); i++) {
+                currentToppingNames[i] = currentToppings.get(i).getToppingType().getDisplayName();
+            }
+
+            if (currentToppings.size() == 1) {
+                System.out.println("A Poke Bowl must have at least one topping. We can't remove any more! Sorry! ");
+                return;
+            }
+
+            String removeToppingUserChoice =
+                    InputToolbox.promptOptions("Which topping would you like to remove?", currentToppingNames);
+
+            if (removeToppingUserChoice.equals("Done")) {
+                removeToppingLoop = false;
+            } else {
+                Topping toppingToRemove =
+                        currentToppings.stream()
+                                .filter(topping -> topping.getToppingType().getDisplayName().equalsIgnoreCase(removeToppingUserChoice))
+                                .findFirst()
+                                .orElseThrow();
+                bowlBuilder.removeTopping(toppingToRemove.getToppingType());
+                System.out.println("Removed Topping: " + removeToppingUserChoice + ".");
+            }
+
+        } while (removeToppingLoop);
+
     }
 
 }

@@ -9,7 +9,7 @@ Ahi Like It (a pun on "I like it") is a Hawaiian poke bowl shop, and this is its
 - Start a **New Order** or **Exit** the app. The app keeps running until you choose Exit.
 
 ### Order screen
-- **Add a Poke Bowl**, **Add a Drink**, **Add a Spam Musubi**, **Checkout** or **Cancel Order**.
+- **Build a Custom Poke Bowl**, **Add a Signature Poke Bowl**, **Add a Drink**, **Add a Spam Musubi**, **Checkout** or **Cancel Order**.
 - Shows everything in your order every time the menu comes back, with the most recently added item last.
 - Cancel Order throws the order away and goes back to the home screen.
 
@@ -20,7 +20,15 @@ Ahi Like It (a pun on "I like it") is a Hawaiian poke bowl shop, and this is its
 - Every topping can be an **extra portion**.
 - **Ahi Like It policy:** a bowl must have at least one topping. If you choose Done in every category, the app explains the policy and takes you back through the toppings.
 - **Make It Lava** (optional): spicy mayo seared on top.
+- Before Make It Lava, you can **remove toppings** you changed your mind about. A bowl always keeps at least one topping.
 - After the bowl is added, the app shows its price and your running order total.
+
+### Signature Poke Bowls
+- Four ready-made bowls: **Ono Grindz**, **Ahi Lover**, **Haole** and **Kilauea**. See [Signature bowls](#signature-bowls) for what's in each one.
+- You still choose the **size** and **base**, like at Subway, where a signature sandwich comes on whatever bread you want.
+- The bowl starts with its signature toppings, and you can **remove** any you don't want ("this bowl, but no green onion").
+- **Kilauea** is named after a volcano, so it comes with Make It Lava. You can still say no.
+- A signature bowl is priced the same way as a custom bowl: its size plus its toppings.
 
 ### Pricing
 - The bowl's price depends on its size.
@@ -51,6 +59,7 @@ Ahi Like It (a pun on "I like it") is a Hawaiian poke bowl shop, and this is its
 - **Polymorphism:** the order total and the item descriptions loop over every item and let each one answer for itself (`getPrice()`, `getDescription()`).
 - **Builder pattern:** Poke Bowls are built step by step with a `PokeBowlBuilder`, which refuses to build a bowl without a size, base or topping.
 - **Immutable Poke Bowls:** once built, a bowl can't be changed.
+- **Inheritance:** each signature bowl is its own class that extends `PokeBowl`. It passes its own name up with `super(...)` and keeps its recipe in a `static final` list, so all four share `PokeBowl`'s pricing and description code.
 
 ## Menu and prices
 
@@ -77,6 +86,17 @@ Ahi Like It (a pun on "I like it") is a Hawaiian poke bowl shop, and this is its
 
 **Example:** a Big Makuahine bowl with Ahi (extra) and Avocado (extra) costs
 $16.00 + $3.00 + $1.50 + $2.25 + $0.90 = **$23.65**.
+
+### Signature bowls
+
+| Bowl | Toppings | Keiki | Regular | Big Makuahine |
+|---|---|---|---|---|
+| **Ono Grindz** | Ahi, Salmon, Green Onion, Edamame, Cucumber, Ponzu, Avocado, Crab Salad | $13.50 | $20.00 | $26.50 |
+| **Ahi Lover** | Ahi, Spicy Ahi, Cucumber, Green Onion, Ponzu, Crab Salad, Avocado, Roasted Nori | $13.50 | $20.00 | $26.50 |
+| **Haole** | Huli Huli Chicken, Garlic Shrimp, Edamame, Pineapple, Shoyu, Avocado, Macadamia Crunch | $13.50 | $20.00 | $26.50 |
+| **Kilauea** | Salmon, Spicy Ahi, Cucumber, Furikake, Spicy Mayo, Crab Salad, plus Make It Lava | $12.75 | $18.50 | $24.25 |
+
+Prices are before removing toppings. Removing a protein or premium topping lowers the price.
 
 ### Drinks
 
@@ -157,6 +177,7 @@ ahi-like-it
     │   ├── Priceable.java
     │   ├── MenuItem.java
     │   ├── PokeBowl.java
+    │   ├── OnoGrindz.java, AhiLover.java, Haole.java, Kilauea.java
     │   ├── PokeBowlBuilder.java
     │   ├── Topping.java
     │   ├── Drink.java
@@ -164,7 +185,8 @@ ahi-like-it
     │   ├── Order.java
     │   └── enums/
     │       ├── BowlSize.java, Base.java, Category.java, ToppingType.java
-    │       └── DrinkSize.java, DrinkType.java, DrinkFlavor.java, MusubiType.java
+    │       ├── DrinkSize.java, DrinkType.java, DrinkFlavor.java, MusubiType.java
+    │       └── SignatureBowl.java
     ├── userinterface/
     │   └── UserInterface.java
     └── utility/
@@ -176,10 +198,11 @@ ahi-like-it
 - **`models`**: the real things in the shop.
   - `Priceable` is an interface for anything in the shop that has a price.
   - `MenuItem` is the abstract parent class of `PokeBowl`, `Drink` and `SpamMusubi`, the things a customer can order.
-  - `PokeBowlBuilder` builds a Poke Bowl one step at a time.
+  - `OnoGrindz`, `AhiLover`, `Haole` and `Kilauea` are the signature bowls. Each one extends `PokeBowl` and holds its own recipe.
+  - `PokeBowlBuilder` builds a Poke Bowl one step at a time. It can start from a signature recipe, remove toppings, and builds the right kind of bowl at the end.
   - `Topping` has a price but isn't a menu item, since it can't be ordered on its own.
   - `Order` holds the customer's menu items and calculates the total.
-- **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
+- **`models.enums`**: the menu's fixed choices, such as sizes, bases, toppings, signature bowls, drinks and musubi types. Each one holds its display name and, where it has one, its price. `Category` also has methods that pick a topping's price based on the bowl's size.
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
 - **`utility`**: helpers that keep the rest of the code simple. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
 - **`diagrams`**: two views of how the classes connect.
@@ -188,9 +211,16 @@ ahi-like-it
 
 ## Future improvements
 
-- **Signature bowls:** ready-made bowls, like an Ahi Classic, that customers can order as is or change ("this bowl, but no green onion").
 - **Edit the order:** remove a single item from the order, instead of only being able to cancel the whole order.
 - **Cleaner `UserInterface`:** break the screens into smaller helper methods, especially the repeated "list the options, ask, find the match" steps in each menu.
 - **Unit tests:** automatic tests for prices, extras, order totals and the order rule, so the math is always proven right without running the app by hand.
 - **A nicer look and feel:** colors for headings and warnings, and maybe pictures and sounds in a future graphical version.
-- 
+
+## How I used AI
+
+I wrote the Java code myself. I used Claude (an AI assistant) as a coach, not as a code writer:
+- **Theory lessons:** it walked me through Java ideas as I needed them, like constructor chaining with `this(...)` and `super(...)`, `static`, `List.of` and `List.copyOf`, enums, streams and lambdas. I kept these lessons as notes to study for Demo Day.
+- **Hints, not answers:** when I was stuck, it explained the error message and asked questions to point me toward the fix, instead of handing me the code.
+- **Code reviews:** it reviewed code I had already written and ran test orders to catch bugs, like a bowl losing its last topping.
+- **README:** I wrote the content, and Claude refined the grammar and wording so it reads clearly in my own voice.
+- **Diagrams:** Claude helped draw and update the class diagram and the Demo Day map in Lucidchart, and kept a drift log so they match the final code.
