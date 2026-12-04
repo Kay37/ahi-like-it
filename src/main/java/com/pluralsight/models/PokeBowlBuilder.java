@@ -46,6 +46,10 @@ public class PokeBowlBuilder {
         return this;
     }
 
+    public List<Topping> getToppings() {
+        return List.copyOf(toppings);
+    }
+
     public PokeBowl build() {
         if (bowlSize == null) {
             throw new IllegalStateException("The bowl size must be chosen.");

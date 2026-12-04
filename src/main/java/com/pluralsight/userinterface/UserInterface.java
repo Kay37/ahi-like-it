@@ -200,6 +200,8 @@ public class UserInterface {
             }
         } while (howManyToppingsAdded == 0);
 
+        askToRemoveTopping(bowlBuilder);
+
         boolean lava =
                 InputToolbox.promptYesNo("Would you like to Make It Lava? (Spicy Mayo seared on top)");
         bowlBuilder.lava(lava);
@@ -248,10 +250,18 @@ public class UserInterface {
         List<ToppingType> signatureBowlToppings;
 
         switch (signatureBowlUserChoice) {
-            case ONO_GRINDZ -> { signatureBowlToppings = OnoGrindz.DEFAULT_TOPPINGS; }
-            case AHI_LOVER -> { signatureBowlToppings = AhiLover.DEFAULT_TOPPINGS; }
-            case HAOLE -> { signatureBowlToppings = Haole.DEFAULT_TOPPINGS; }
-            case KILAUEA -> { signatureBowlToppings = Kilauea.DEFAULT_TOPPINGS; }
+            case ONO_GRINDZ -> {
+                signatureBowlToppings = OnoGrindz.DEFAULT_TOPPINGS;
+            }
+            case AHI_LOVER -> {
+                signatureBowlToppings = AhiLover.DEFAULT_TOPPINGS;
+            }
+            case HAOLE -> {
+                signatureBowlToppings = Haole.DEFAULT_TOPPINGS;
+            }
+            case KILAUEA -> {
+                signatureBowlToppings = Kilauea.DEFAULT_TOPPINGS;
+            }
             default -> throw new IllegalStateException("You must choose a valid signature bowl.");
         }
 
@@ -260,6 +270,8 @@ public class UserInterface {
             Topping newTopping = new Topping(signatureBowlSizeChoice, toppingType, false);
             signatureBowlBuilder.addTopping(newTopping);
         }
+
+        askToRemoveTopping(signatureBowlBuilder);
 
         boolean lava;
         if (signatureBowlUserChoice == SignatureBowl.KILAUEA) {
@@ -272,8 +284,13 @@ public class UserInterface {
         signatureBowlBuilder.lava(lava);
         PokeBowl newSignatureBowl = signatureBowlBuilder.build();
         order.addItem(newSignatureBowl);
-        System.out.println("You've added a " + newSignatureBowl.getName() + " to your order, which costs $" +
-                newSignatureBowl.getPrice() + ".");
+        if (signatureBowlUserChoice == SignatureBowl.ONO_GRINDZ || signatureBowlUserChoice == SignatureBowl.AHI_LOVER) {
+            System.out.println("You've added an " + newSignatureBowl.getName() + " to your order, which costs $" +
+                    newSignatureBowl.getPrice() + ".");
+        } else {
+            System.out.println("You've added a " + newSignatureBowl.getName() + " to your order, which costs $" +
+                    newSignatureBowl.getPrice() + ".");
+        }
         System.out.println("Your current total is: $" + order.calculateTotal());
     }
 
@@ -493,6 +510,48 @@ public class UserInterface {
                         .findFirst()
                         .orElseThrow();
         return userBaseChoice;
+    }
+
+    private void askToRemoveTopping(PokeBowlBuilder bowlBuilder) {
+        boolean removeTopping =
+                InputToolbox.promptYesNo("Would you like to remove a topping?");
+
+        if (!removeTopping) {
+            return;
+        }
+
+        boolean removeToppingLoop = true;
+
+        do {
+            List<Topping> currentToppings = bowlBuilder.getToppings();
+            String[] currentToppingNames =  new String[currentToppings.size() + 1];
+            currentToppingNames[currentToppingNames.length- 1] = "Done";
+            for (int i = 0; i < currentToppings.size(); i++) {
+                currentToppingNames[i] = currentToppings.get(i).getToppingType().getDisplayName();
+            }
+
+            if (currentToppings.size() == 1) {
+                System.out.println("A Poke Bowl must have at least one topping. We can't remove any more! Sorry! ");
+                return;
+            }
+
+            String removeToppingUserChoice =
+                    InputToolbox.promptOptions("Which topping would you like to remove?", currentToppingNames);
+
+            if (removeToppingUserChoice.equals("Done")) {
+                removeToppingLoop = false;
+            } else {
+                Topping toppingToRemove =
+                        currentToppings.stream()
+                                .filter(topping -> topping.getToppingType().getDisplayName().equalsIgnoreCase(removeToppingUserChoice))
+                                .findFirst()
+                                .orElseThrow();
+                bowlBuilder.removeTopping(toppingToRemove.getToppingType());
+                System.out.println("Removed Topping: " + removeToppingUserChoice + ".");
+            }
+
+        } while (removeToppingLoop);
+
     }
 
 }
