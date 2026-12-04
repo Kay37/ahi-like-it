@@ -6,6 +6,7 @@ import com.pluralsight.utility.InputToolbox;
 import com.pluralsight.utility.ReceiptWriter;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class UserInterface {
 
@@ -214,6 +215,66 @@ public class UserInterface {
     }
 
     public void processAddSignatureBowlRequest() {
+
+        SignatureBowl[] signatureBowls = SignatureBowl.values();
+
+        String[] signatureBowlNames = new String[signatureBowls.length + 1];
+
+        signatureBowlNames[signatureBowlNames.length - 1] = "Return to order menu";
+
+        for (int i = 0; i < signatureBowls.length; i++) {
+            signatureBowlNames[i] = signatureBowls[i].getDisplayName();
+        }
+
+        String signatureBowlChoice =
+                InputToolbox.promptOptions("What signature bowl would you like? ", signatureBowlNames);
+        if (signatureBowlChoice.equalsIgnoreCase("Return to order menu")) {
+            return;
+        }
+        SignatureBowl signatureBowlUserChoice =
+                Arrays.stream(signatureBowls)
+                        .filter(signatureBowl -> signatureBowl.getDisplayName().
+                                equalsIgnoreCase(signatureBowlChoice))
+                        .findFirst()
+                        .orElseThrow();
+
+        PokeBowlBuilder signatureBowlBuilder = new PokeBowlBuilder();
+        signatureBowlBuilder.signatureBowl(signatureBowlUserChoice);
+        BowlSize signatureBowlSizeChoice = askForBowlSize();
+        signatureBowlBuilder.bowlSize(signatureBowlSizeChoice);
+        Base signatureBowlBase = askForBase();
+        signatureBowlBuilder.bowlBase(signatureBowlBase);
+
+        List<ToppingType> signatureBowlToppings;
+
+        switch (signatureBowlUserChoice) {
+            case ONO_GRINDZ -> { signatureBowlToppings = OnoGrindz.DEFAULT_TOPPINGS; }
+            case AHI_LOVER -> { signatureBowlToppings = AhiLover.DEFAULT_TOPPINGS; }
+            case HAOLE -> { signatureBowlToppings = Haole.DEFAULT_TOPPINGS; }
+            case KILAUEA -> { signatureBowlToppings = Kilauea.DEFAULT_TOPPINGS; }
+            default -> throw new IllegalStateException("You must choose a valid signature bowl.");
+        }
+
+
+        for (ToppingType toppingType : signatureBowlToppings) {
+            Topping newTopping = new Topping(signatureBowlSizeChoice, toppingType, false);
+            signatureBowlBuilder.addTopping(newTopping);
+        }
+
+        boolean lava;
+        if (signatureBowlUserChoice == SignatureBowl.KILAUEA) {
+            lava =
+                    InputToolbox.promptYesNo("Kilauea comes with Make It Lava. Keep it? ");
+        } else {
+            lava =
+                    InputToolbox.promptYesNo("Would you like to Make It Lava? (Spicy Mayo seared on top)");
+        }
+        signatureBowlBuilder.lava(lava);
+        PokeBowl newSignatureBowl = signatureBowlBuilder.build();
+        order.addItem(newSignatureBowl);
+        System.out.println("You've added a " + newSignatureBowl.getName() + " to your order, which costs $" +
+                newSignatureBowl.getPrice() + ".");
+        System.out.println("Your current total is: $" + order.calculateTotal());
     }
 
     //! A method to add a drink to the order, if requested by the user
