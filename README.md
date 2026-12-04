@@ -136,6 +136,54 @@ Topping prices follow the brief's price table. The bowl, drink and musubi prices
 ### Where to find receipts
 After you confirm an order at checkout, its receipt is saved in the `receipts/` folder in the project's main folder, next to `pom.xml`. The folder is created the first time you confirm an order.
 
+## Screenshots
+
+What the app looks like in IntelliJ's console. Headings are cyan, prices and totals are yellow, warnings are red, and success messages are green.
+
+### Start screen
+
+The Kilauea volcano banner, the welcome message and the home menu.
+
+![Start screen with the Kilauea volcano banner and the home menu](screenshots/home-screen.png)
+
+### Order screen
+
+The order menu for a new order:
+
+![Order screen menu for a new, empty order](screenshots/order-screen.png)
+
+After adding items, each one is confirmed in green with the running total in yellow, and the whole order is listed above the menu every time it comes back, newest last:
+
+![Order screen listing a signature bowl, a drink and a musubi, with the running total](screenshots/order-screen-with-items.png)
+
+### Building a custom Poke Bowl
+
+Size and base first, then one menu per topping category. Each menu repeats until **Done**, and every topping asks about an extra portion.
+
+![Building a custom bowl: picking the size, the base, a protein and the regular toppings menu](screenshots/custom-bowl-1.png)
+
+Then premium toppings and sauces, the chance to remove a topping, and Make It Lava. The finished Big Makuahine bowl (Ahi, Avocado, Shoyu and Lava) costs $21.25:
+
+![Building a custom bowl: premium toppings, sauces, remove a topping, Make It Lava, and the price](screenshots/custom-bowl-2.png)
+
+### Adding a signature Poke Bowl
+
+Pick a signature bowl, then its size and base. The bowl starts with its own recipe, and the customer can still remove toppings and choose Make It Lava. A Regular Ono Grindz costs $20.00:
+
+![Adding a Regular Ono Grindz signature bowl, with its recipe listed in the order](screenshots/signature-bowl.png)
+
+### Checkout
+
+Checkout lists every item with its price, including how each bowl was built, then the total. Confirm saves a receipt, and Cancel throws the order away:
+
+![Checkout showing the order, the total, and the confirm or cancel menu](screenshots/checkout.png)
+
+### Receipt file
+
+Confirming that order saved `receipts/20261203-231833.txt`, named by the date and time it was placed. Here it is opened in IntelliJ:
+
+![The saved receipt file for the Ono Grindz order, total $20.00](screenshots/receipt.png)
+
 ## Sample receipt
 
 Confirming an order saves a file like `receipts/20261202-164919.txt`:
@@ -171,6 +219,8 @@ ahi-like-it
 │   └── demo-day-map.png
 ├── pom.xml
 ├── README.md
+├── screenshots/
+│   └── (pictures of each screen)
 └── src/main/java/com/pluralsight
     ├── AhiLikeItApp.java
     ├── models/
@@ -207,6 +257,7 @@ ahi-like-it
 - **`userinterface`**: `UserInterface` is everything the user sees: the menus, and how they loop, continue or end. It asks the models for prices and totals but never calculates them itself.
 - **`utility`**: helpers that keep the rest of the code simple. `AsciiArt` holds the volcano banner shown when the app starts. `InputToolbox` keeps asking until it gets a valid answer, so bad input never crashes the app. `ReceiptWriter` saves each confirmed order as a receipt file.
 - **`diagrams`**: two views of how the classes connect (shown in [Diagrams](#diagrams) below).
+- **`screenshots`**: pictures of each screen, shown in [Screenshots](#screenshots).
 
 ## Diagrams
 
